@@ -13,7 +13,7 @@ nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
 nav a{color:var(--mute)}
 nav a:hover,nav a.active{color:var(--ink);text-decoration:none}
 nav a.active{box-shadow:0 2px 0 var(--acc)}
-.menu{display:none;font:inherit;font-size:15px;background:none;border:1px solid var(--line);padding:4px 12px;color:var(--ink);cursor:pointer}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:3px;padding:6px;color:var(--ink);cursor:pointer;margin-left:auto}
 main{padding-top:72px;padding-bottom:64px}
 h1{font-size:1.9rem;line-height:1.2;font-weight:600;margin:0 0 12px;letter-spacing:-.01em}
 h2{font-size:1.15rem;font-weight:600;margin:40px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
@@ -64,7 +64,7 @@ button[type=submit]:hover{background:#12318a}
 footer{border-top:1px solid var(--line);padding:20px 0;color:var(--mute);font-size:14px}
 @media(max-width:720px){
  main{padding-top:40px}
- .menu{display:block}
+ .menu{display:inline-flex;align-items:center;justify-content:center}
  nav{display:none;width:100%;flex-direction:column;gap:0;padding-bottom:8px}
  nav.open{display:flex}
  nav a{padding:8px 0;border-top:1px solid var(--line)}

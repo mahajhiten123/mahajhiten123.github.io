@@ -11,13 +11,26 @@ const nav: [string, string][] = [
 function Shell() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const isHome = pathname === '/'
   useEffect(() => { setOpen(false); window.scrollTo(0, 0) }, [pathname])
   return (
     <>
       <header>
         <div className="wrap bar">
-          <NavLink to="/" className="brand">{me.name}</NavLink>
-          <button className="menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>Menu</button>
+          {!isHome && <NavLink to="/" className="brand">{me.name}</NavLink>}
+          <button
+            className="menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="nav"
+            onClick={() => setOpen(!open)}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
           <nav id="nav" className={open ? 'open' : ''} aria-label="Main">
             {nav.map(([t, to]) => <NavLink key={to} to={to} end={to === '/'}>{t}</NavLink>)}
           </nav>
