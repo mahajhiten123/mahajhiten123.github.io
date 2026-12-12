@@ -24,9 +24,9 @@ export const profiles = [
 ]
 
 export const about = [
-  'I am a Software Developer and Competitive Programmer (Pupil ranked on Codeforces). Previously I worked as a Research Intern at IIT Delhi and an undergraduate teaching assistant for CC223 course at LNMIIT. I have been active in hackathons, with ranks in the Adobe India Hackathon (Top 5 %) and the Amazon ML Challenge (AIR-91).',
-  'I generally write about ML concepts on Medium and solve maths puzzles on Matiks. Apart from ML, I also have hands-on experience with hardware layout design using Cadence Virtuoso and Vivado as part of my coursework.',
-  'Looking forward to opportunities in MLE, Data Scientist and SDE roles, and to connect with enthusiastic people to discuss interesting problems in applied ML.',
+  'I am a Software Developer and Competitive Programmer (Pupil ranked on Codeforces). Previously I worked as a Research Intern at IIT Delhi and an undergraduate teaching assistant for CC223 course at LNMIIT. Participated in national level hackathons, with ranks in the Adobe India Hackathon (Top 5 %) and the Amazon ML Challenge (AIR-91).',
+  'I write about ML concepts on Medium and solve maths puzzles on Matiks. Apart from ML, I also have hands-on experience with hardware layout design using Cadence Virtuoso and Vivado as part of my coursework.',
+  'Looking forward to opportunities in MLE, Data Scientist and SDE roles.',
 ]
 
 export type Project = { title: string; period: string; desc: string; tags: string[]; url: string }
