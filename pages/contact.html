@@ -1,0 +1,21 @@
+---
+layout: default
+title: Contact
+permalink: /contact/
+---
+<section class="block first"><h1>Contact me</h1><p class="sub">Hiring for search, ranking, recommendation or post-training? Send a note and I will reply.</p>
+<div class="two">
+<form id="cf" data-endpoint="">
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Your email<input name="email" type="email" required autocomplete="email"></label>
+<label>Message<textarea name="message" required placeholder="Role, team, or problem you would like to talk about"></textarea></label>
+<button class="btn" type="submit">Send message</button><p id="st" role="status"></p>
+</form>
+<div>{% include handles.html %}<p><a class="btn alt" href="{{ '/assets/cv.pdf' | relative_url }}" target="_blank" rel="noopener">Open my CV (PDF)</a></p></div>
+</div></section>
+<script>
+const f=document.getElementById('cf'),s=document.getElementById('st');
+f.onsubmit=e=>{e.preventDefault();const d=new FormData(f),ep=f.dataset.endpoint,fail='Could not send. Email me directly at {{ site.email }}.';
+if(ep){fetch(ep,{method:'POST',body:d,headers:{Accept:'application/json'}}).then(r=>{s.textContent=r.ok?'Sent. I will reply to '+d.get('email')+'.':fail;if(r.ok)f.reset()}).catch(()=>s.textContent=fail)}
+else{location.href='mailto:{{ site.email }}?subject='+encodeURIComponent('Hello from '+d.get('name'))+'&body='+encodeURIComponent(d.get('message')+'\n\n'+d.get('name')+' ('+d.get('email')+')');s.textContent='Opening your email app with the message ready to send.'}};
+</script>

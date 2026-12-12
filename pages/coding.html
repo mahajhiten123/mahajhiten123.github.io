@@ -1,52 +1,14 @@
 ---
 layout: default
-title: coding
+title: Coding
 permalink: /coding/
 ---
-<div class="page-content">
-  <h1 class="section-title">competitive programming</h1>
-  <p style="font-size:13px;color:#666;">Problem solving across Codeforces, LeetCode and CodeChef, mostly in C++.</p>
-
-  <div class="coding-grid">
-    <div class="coding-card" id="cf">
-      <h3><i class="fas fa-chart-simple" style="color:#b000b8"></i> Codeforces</h3>
-      <p class="handle">@{{ site.social.codeforces }}</p>
-      <div class="stat"><span>Rating</span><span id="cf-rating">&ndash;</span></div>
-      <div class="stat"><span>Max rating</span><span id="cf-max">&ndash;</span></div>
-      <div class="stat"><span>Rank</span><span id="cf-rank">&ndash;</span></div>
-      <a class="btn" href="https://codeforces.com/profile/{{ site.social.codeforces }}" target="_blank" rel="noopener">view profile</a>
-    </div>
-    <div class="coding-card">
-      <h3><i class="fas fa-code" style="color:#b000b8"></i> LeetCode</h3>
-      <p class="handle">@{{ site.social.leetcode }}</p>
-      <div class="stat"><span>Language</span><span>C++</span></div>
-      <a class="btn" href="https://leetcode.com/u/{{ site.social.leetcode }}/" target="_blank" rel="noopener">view profile</a>
-    </div>
-    <div class="coding-card">
-      <h3><i class="fas fa-utensils" style="color:#b000b8"></i> CodeChef</h3>
-      <p class="handle">@{{ site.social.codechef }}</p>
-      <div class="stat"><span>Language</span><span>C++</span></div>
-      <a class="btn" href="https://www.codechef.com/users/{{ site.social.codechef }}" target="_blank" rel="noopener">view profile</a>
-    </div>
-  </div>
-
-  <h2 class="section-title">competitions</h2>
-  <ul class="news-list">
-    <li><span class="news-date">2025</span><span><strong>Amazon ML Challenge</strong> &mdash; AIR 91 among 70K participants.</span></li>
-    <li><span class="news-date">2025</span><span><strong>Adobe India Hackathon</strong> &mdash; Top 5% among 95K teams.</span></li>
-    <li><span class="news-date">2025</span><span><strong>Flipkart Grid</strong> &mdash; Round 2 qualifier.</span></li>
-  </ul>
-</div>
-
+<section class="block first"><h1>Competitive programming</h1><p class="sub">Problem solving in C++ across Codeforces, LeetCode and CodeChef, and maths puzzles on Matiks.</p>
+<div class="plat">
+<div><h3>Codeforces</h3><p class="h">@{{ site.social.codeforces }}</p><p>Rank <b id="cf-rank">Pupil</b></p><p>Rating <b id="cf-rating">-</b> (max <b id="cf-max">-</b>)</p><a class="more" href="https://codeforces.com/profile/{{ site.social.codeforces }}" target="_blank" rel="noopener">Open profile</a></div>
+<div><h3>LeetCode</h3><p class="h">@{{ site.social.leetcode }}</p><p>Rating <b>1750</b></p><a class="more" href="https://leetcode.com/u/{{ site.social.leetcode }}/" target="_blank" rel="noopener">Open profile</a></div>
+<div><h3>CodeChef</h3><p class="h">@{{ site.social.codechef }}</p><p>Language <b>C++</b></p><a class="more" href="https://www.codechef.com/users/{{ site.social.codechef }}" target="_blank" rel="noopener">Open profile</a></div>
+</div></section>
 <script>
-// Live Codeforces stats from the public API; fails silently (shows dashes) if the handle isn't found.
-fetch("https://codeforces.com/api/user.info?handles={{ site.social.codeforces }}")
-  .then(r => r.json())
-  .then(d => {
-    if (d.status !== "OK") return;
-    const u = d.result[0];
-    const set = (id, v) => { if (v !== undefined) document.getElementById(id).textContent = v; };
-    set("cf-rating", u.rating); set("cf-max", u.maxRating); set("cf-rank", u.rank);
-  })
-  .catch(() => {});
+fetch("https://codeforces.com/api/user.info?handles={{ site.social.codeforces }}").then(r=>r.json()).then(d=>{if(d.status!=="OK")return;const u=d.result[0],s=(i,v)=>{if(v!==undefined)document.getElementById(i).textContent=v};s("cf-rating",u.rating);s("cf-max",u.maxRating);s("cf-rank",u.rank&&u.rank[0].toUpperCase()+u.rank.slice(1))}).catch(()=>{});
 </script>

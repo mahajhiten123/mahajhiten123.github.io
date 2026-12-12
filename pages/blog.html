@@ -1,34 +1,14 @@
 ---
 layout: default
-title: blog
+title: Blog
 permalink: /blog/
 ---
-<div class="page-content">
-  <div class="blog-header">
-    <h1>Hiten's Writings</h1>
-    <p>Notes on deep learning internals, mostly written while implementing things from scratch. More on <a href="https://medium.com/@{{ site.social.medium }}" target="_blank" rel="noopener">Medium</a>.</p>
-  </div>
-
-  <hr class="divider mt-0">
-
-  <ul class="blog-posts">
-    {% for post in site.posts %}
-    <li class="blog-post-item">
-      <div class="post-body">
-        <h2 class="post-title">
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        </h2>
-        <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
-        <div class="post-meta">
-          {% if post.read_time %}<span>{{ post.read_time }} min read</span><span>·</span>{% endif %}
-          <span>{{ post.date | date: "%B %-d, %Y" }}</span>
-          {% for tag in post.tags %}
-          <span class="post-tag">{{ tag }}</span>
-          {% endfor %}
-          {% if post.medium_url %}<a class="post-tag" href="{{ post.medium_url }}" target="_blank" rel="noopener"><i class="fab fa-medium"></i> medium</a>{% endif %}
-        </div>
-      </div>
-    </li>
-    {% endfor %}
-  </ul>
-</div>
+<section class="block first"><h1>Writing and learning</h1><p class="sub">Notes on ML concepts, learning implementations and paper implementations, usually written while building things. More writing on <a href="https://medium.com/@{{ site.social.medium }}" target="_blank" rel="noopener">Medium</a>.</p>
+<h2>Learning and paper implementations</h2>
+{% for l in site.data.learning %}
+<article class="item"><div class="when"><b>{{ l.kind }}</b></div><div><h3><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.title }}</a></h3><p>{{ l.description }}</p><p><a class="more" href="{{ l.url }}" target="_blank" rel="noopener">View on GitHub</a></p></div></article>
+{% endfor %}
+<h2>Posts</h2>
+{% for post in site.posts %}
+<article class="item"><div class="when">{{ post.date | date: "%b %-d, %Y" }}{% if post.read_time %}<br><b>{{ post.read_time }} min read</b>{% endif %}</div><div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.excerpt | strip_html | truncatewords: 40 }}</p><p class="tags">{% for t in post.tags %}<span>{{ t }}</span>{% endfor %}</p></div></article>
+{% endfor %}</section>

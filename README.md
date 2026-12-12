@@ -1,25 +1,18 @@
 # hiten016.github.io
+Jekyll site for GitHub Pages. Run locally: `bundle install && bundle exec jekyll serve`.
 
-Personal site of Hiten Mahajan, built with Jekyll and deployed to GitHub Pages.
-
-## Run locally
-```bash
-bundle install
-bundle exec jekyll serve   # http://localhost:4000
-```
-
-## Where to edit
 | What | File |
 |---|---|
-| Name, email, phone, social & coding handles | `_config.yml` |
-| Projects (cards + CV) | `_data/projects.yml` |
-| Skills / hardware tools | `_data/skills.yml` |
-| About, highlights | `index.html` |
-| Blog posts | `_posts/YYYY-MM-DD-title.md` (optional `medium_url:` front matter) |
-| Resume PDF | `assets/cv.pdf` |
+| Name, email, phone, handles, nav | `_config.yml` |
+| Projects | `_data/projects.yml` (replace the two TODO repo URLs) |
+| Experience and teaching | `_data/experience.yml` |
+| Achievements | `_data/achievements.yml` |
+| Skills | `_data/skills.yml` |
+| Learning and paper repos (Blog page) | `_data/learning.yml` |
+| About text | `index.html` |
+| Blog posts | `_posts/` |
+| CV | `assets/cv.pdf` |
+| Photo | add `assets/photo.jpg`, uncomment `photo:` in `_config.yml` |
+| Contact form | set `data-endpoint` on the form in `pages/contact.html` to a Formspree URL; empty opens the visitor's email app |
 
-## Deploy
-1. Create a **public** repo named exactly `hiten016.github.io`.
-2. Push this folder to its `main` branch.
-3. Repo Settings > Pages > Source: **GitHub Actions** (the workflow in `.github/workflows/pages.yml` does the rest).
-4. Live at https://hiten016.github.io
+Deploy: push to `main`, Settings > Pages > Source: GitHub Actions.

@@ -1,18 +1,9 @@
 ---
 layout: default
 ---
-<div class="page-content post-page">
-  <header class="post-header">
-    <h1 class="post-title-lg">{{ page.title }}</h1>
-    <div class="post-meta">
-      <span>{{ page.date | date: "%B %-d, %Y" }}</span>
-      {% if page.read_time %}<span>· {{ page.read_time }} min read</span>{% endif %}
-      {% for tag in page.tags %}
-      <span class="post-tag">{{ tag }}</span>
-      {% endfor %}
-    </div>
-  </header>
-  <div class="post-content">
-    {{ content }}
-  </div>
-</div>
+<article class="post">
+<p class="meta"><a href="{{ '/blog/' | relative_url }}">Blog</a> / {{ page.date | date: "%B %-d, %Y" }}{% if page.read_time %} / {{ page.read_time }} min read{% endif %}</p>
+<h1>{{ page.title }}</h1>
+{{ content }}
+{% if page.medium_url %}<p><a class="btn" href="{{ page.medium_url }}" target="_blank" rel="noopener">Read on Medium</a></p>{% endif %}
+</article>

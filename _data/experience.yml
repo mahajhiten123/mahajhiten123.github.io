@@ -1,0 +1,36 @@
+- kind: work
+  when: "May 2026 - present"
+  place: "Gurugram, Haryana"
+  title: "Product Intern and Summer Intern"
+  org: "Oorja On Move Infra Pvt. Ltd."
+  points:
+    - "Product Intern: designed customer-facing journeys for solar installation, maintenance and cleaning, with service discovery and booking flows that connect customer needs to operations."
+    - "Summer Intern: built a PV System Tracking platform with real-time monitoring, reports, weather-based forecasting and automated anomaly alerts, plus an AI assistant for quick access to operational insights."
+- kind: work
+  when: "Aug - Sept 2025"
+  place: "Online"
+  title: "Amazon ML Summer School"
+  org: "Amazon"
+  points:
+    - "Selected among the top 3,000 participants nationwide."
+    - "Advanced coursework in machine learning, deep learning, generative AI and recommendation systems."
+- kind: work
+  when: "May - July 2025"
+  place: "New Delhi"
+  title: "Summer Research Intern"
+  org: "IIT Delhi"
+  points:
+    - "Built Python pipelines for large-scale Reddit data collection and preprocessing for low-resource NLP research."
+    - "Curated benchmark datasets for emotion classification, toxicity detection and hate-speech detection across low-resource languages."
+- kind: role
+  when: "LNMIIT"
+  place: "Jaipur"
+  title: "Undergraduate Teaching Assistant"
+  org: "Introduction to AI/ML (CC223)"
+  points: ["Conducted programming labs under Prof. Nishant Gupta."]
+- kind: role
+  when: "NSS LNMIIT"
+  place: "Jaipur"
+  title: "Teaching Volunteer"
+  org: "National Service Scheme"
+  points: ["Taught basic mathematics to secondary school students in a nearby community."]

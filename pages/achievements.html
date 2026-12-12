@@ -1,0 +1,7 @@
+---
+layout: default
+title: Achievements
+permalink: /achievements/
+---
+<section class="block first"><h1>Achievements</h1><p class="sub">Hackathons, rankings and olympiads.</p>
+<div class="wins">{% for a in site.data.achievements %}<div{% if a.hero %} class="hero-win"{% endif %}><b>{{ a.big }}</b><span>{{ a.text }}</span></div>{% endfor %}</div></section>

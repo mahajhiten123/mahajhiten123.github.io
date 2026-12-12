@@ -1,36 +1,20 @@
-# Site Settings
 title: "Hiten Mahajan"
-first_name: "Hiten"
-last_name: "Mahajan"
-description: "ML engineer in the making | Vision-language models, RAG, and hardware (Verilog) | B.Tech ECE, LNMIIT"
+description: "Final-year ECE student at LNMIIT building search, ranking, recommendation and vision-language systems. Open to SDE, MLE and Applied Science roles."
 url: "https://hiten016.github.io"
 baseurl: ""
 email: "mahajan.hiten360@gmail.com"
 phone: "+919289125582"
 phone_display: "+91 92891 25582"
 location: "Gurugram, Haryana, India"
-
-# Author
-author:
-  name: "Hiten Mahajan"
-  bio: "Open to MLE / Applied Scientist / SDE roles"
-
-# Navigation
+# photo: /assets/photo.jpg   # uncomment after adding a photo to show it on the home page
 nav:
-  - title: about
-    url: /
-  - title: projects
-    url: /projects/
-  - title: blog
-    url: /blog/
-  - title: coding
-    url: /coding/
-  - title: cv
-    url: /cv/
-
-# Social / profile handles.
-# Verified (you gave these): github, linkedin, email, phone, x, instagram, codeforces, leetcode, codechef.
-# NOT verified (still guessed, fix if wrong): medium.
+  - {title: About, url: /}
+  - {title: Projects, url: /projects/}
+  - {title: Experience, url: /experience/}
+  - {title: Achievements, url: /achievements/}
+  - {title: Coding, url: /coding/}
+  - {title: Blog, url: /blog/}
+  - {title: Contact, url: /contact/}
 social:
   github: hiten016
   linkedin: hitenm16
@@ -40,20 +24,8 @@ social:
   codeforces: naruto77
   leetcode: QeO27ZBJOD
   codechef: naruto021
-
-# Build
 markdown: kramdown
 highlighter: rouge
 permalink: /blog/:year/:month/:day/:title/
-
-plugins:
-  - jekyll-feed
-  - jekyll-seo-tag
-  - jekyll-sitemap
-
-exclude:
-  - README.md
-  - Gemfile
-  - Gemfile.lock
-  - node_modules
-  - .github
+plugins: [jekyll-feed, jekyll-seo-tag, jekyll-sitemap]
+exclude: [README.md, Gemfile, Gemfile.lock, node_modules, .github]

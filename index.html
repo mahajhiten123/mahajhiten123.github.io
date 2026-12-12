@@ -1,106 +1,40 @@
 ---
 layout: default
-title: about
+title: About
 permalink: /
 ---
-<div class="page-content">
-
-  <!-- Hero -->
-  <div class="about-hero">
-    <div class="about-text">
-      <h1 class="about-name"><span class="first">Hiten</span> Mahajan</h1>
-      <p class="about-tagline">Research Intern at IIT Delhi &middot; Teaching Assistant, LNMIIT &middot; Open to MLE / Applied Scientist / SDE roles</p>
-
-      <div class="about-bio">
-        <p>
-          Hi! I'm a final-year B.Tech student in Electronics &amp; Communication Engineering at
-          <strong>LNMIIT, Jaipur</strong>. I build machine learning systems end to end &mdash; from
-          writing transformer components by hand in PyTorch to shipping retrieval pipelines and
-          product features.
-        </p>
-        <p>
-          I'm currently a <strong>Research Intern at IIT Delhi</strong>, curating benchmark datasets
-          for emotion, toxicity and hate-speech detection in low-resource languages, and a
-          <strong>Teaching Assistant</strong> for the Introduction to AI/ML course at LNMIIT.
-        </p>
-        <p>
-          My recent work: implementing <strong>PaliGemma from scratch</strong> (SigLIP + Gemma, RoPE, GQA,
-          KV-cache), an adaptive <strong>RAG decision system</strong>, and a multimodal pricing model that
-          placed <strong>AIR 91 among 70K participants</strong> in the Amazon ML Challenge.
-        </p>
-        <p>
-          Because of my ECE background I'm also at home in hardware: <strong>Verilog</strong>,
-          <strong>Cadence Virtuoso</strong> and <strong>Xilinx Vivado</strong>.
-        </p>
-      </div>
-
-      <div class="about-email">
-        <i class="fas fa-envelope" style="color:#b000b8;font-size:11px;"></i>
-        {{ site.email }}
-      </div>
-    </div>
-
-    <div class="about-photo">
-      <div class="avatar" role="img" aria-label="Hiten Mahajan">HM</div>
-    </div>
-  </div>
-
-  <!-- Hackathons -->
-  <div class="home-section">
-    <h2 class="section-title">highlights</h2>
-    <ul class="news-list">
-      <li><span class="news-date">Oct 2025</span><span><strong>Amazon ML Challenge</strong> &mdash; AIR 91 among 70K participants.</span></li>
-      <li><span class="news-date">2025</span><span><strong>Adobe India Hackathon</strong> &mdash; Top 5% among 95K teams.</span></li>
-      <li><span class="news-date">2025</span><span><strong>Flipkart Grid</strong> &mdash; qualified for Round 2.</span></li>
-      <li><span class="news-date">Aug 2025</span><span><strong>Amazon ML Summer School</strong> &mdash; selected among the top 3,000 participants nationwide.</span></li>
-      <li><span class="news-date">May 2025</span><span>Research Intern at <strong>IIT Delhi</strong> (low-resource NLP).</span></li>
-    </ul>
-  </div>
-
-  <!-- Selected projects -->
-  <div class="home-section">
-    <h2 class="section-title">selected projects</h2>
-    {% for project in site.data.projects limit:3 %}
-    <div class="pub-card">
-      <div class="pub-info">
-        <p class="pub-title">{{ project.title }}</p>
-        <p class="pub-venue">{{ project.period }}</p>
-        <p class="pub-authors">{{ project.description }}</p>
-        <div class="pub-links"><a href="{{ project.url }}" target="_blank" rel="noopener">github</a></div>
-      </div>
-    </div>
-    {% endfor %}
-    <p><a href="{{ '/projects/' | relative_url }}">all projects &rarr;</a></p>
-  </div>
-
-  <!-- Latest Posts -->
-  <div class="home-section">
-    <h2 class="section-title">latest posts</h2>
-    <ul class="post-list-home">
-      {% for post in site.posts limit:3 %}
-      <li>
-        <span class="post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-
-  <!-- Skills & hardware tools -->
-  <div class="home-section">
-    <h2 class="section-title">skills &amp; tools</h2>
-    {% for g in site.data.skills %}
-    <div class="skill-row">
-      <span class="skill-group">{{ g.group }}</span>
-      <span class="chips">{% for i in g.items %}<span class="chip{% if g.group == 'Hardware Tools' %} chip-hw{% endif %}">{{ i }}</span>{% endfor %}</span>
-    </div>
-    {% endfor %}
-  </div>
-
-  <!-- Contact -->
-  <div class="home-section" id="contact">
-    <h2 class="section-title">contact</h2>
-    {% include contact.html %}
-  </div>
-
+<section class="hero">
+<div>
+<h1 class="name">Hiten<br><em>Mahajan</em></h1>
+<p class="lead">I build search, retrieval and vision-language systems, from transformer internals to the API that serves them.</p>
+<p class="teams" aria-label="Teams I want to work on"><span>Search</span><span>Ranking</span><span>Recommendation</span><span>Post-training</span></p>
+<p class="cta"><a class="btn" href="{{ '/projects/' | relative_url }}">See my projects</a><a class="btn alt" href="{{ '/contact/' | relative_url }}">Contact me</a></p>
 </div>
+<aside class="id">
+{% if site.photo %}<img src="{{ site.photo | relative_url }}" alt="Hiten Mahajan">{% else %}<div class="mono" aria-hidden="true">HM</div>{% endif %}
+<p class="open">Open to SDE, MLE and Applied Science roles</p>
+<dl><dt>Studying</dt><dd>B.Tech ECE, LNMIIT, class of 2027</dd><dt>Based in</dt><dd>{{ site.location }}</dd></dl>
+</aside>
+</section>
+
+<section class="block" id="about">
+<h2>About</h2>
+<div class="prose">
+<p class="big">Open to SDE/MLE/Applied Science roles.</p>
+<p>Final year BTech student in Electronics and Communication Engineering at LNMIIT. I am a competitive programmer and also interested in Vision Language Models and Applied ML roles. Previously I have worked as a Research Intern at IIT Delhi and an undergraduate teaching assistant at LNMIIT, and I have been active in hackathons, with ranks in the Adobe India Hackathon and the Amazon ML Challenge. Pupil on Codeforces and 1750 rated on LeetCode.</p>
+<p>I generally write about ML concepts on Medium and solve maths puzzles on Matiks. Apart from ML, I also have hands-on experience with hardware layout design using Cadence Virtuoso and Vivado as part of my coursework.</p>
+<p>Looking forward to opportunities in MLE, Applied Scientist and SDE roles, and to connecting with enthusiastic people to discuss interesting problems in applied ML.</p>
+</div></section>
+
+<section class="block">
+<h2>Selected projects</h2>
+{% for p in site.data.projects limit:3 %}
+<article class="item"><div class="when">{{ p.period }}</div><div><h3>{{ p.title }}</h3><p>{{ p.description }}</p></div></article>
+{% endfor %}
+<p><a class="more" href="{{ '/projects/' | relative_url }}">All projects</a></p>
+</section>
+
+<section class="block">
+<h2>Skills</h2>
+<dl class="skills">{% for g in site.data.skills %}<dt>{{ g.group }}</dt><dd>{% for i in g.items %}<span{% if g.group == 'Hardware' %} class="hw"{% endif %}>{{ i }}</span>{% endfor %}</dd>{% endfor %}</dl>
+</section>
