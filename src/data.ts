@@ -31,21 +31,21 @@ export const about = [
 
 export type Project = { title: string; period: string; desc: string; tags: string[]; url: string }
 export const projects: Project[] = [
-  { title: 'Restaurant Management System', period: 'Apr to May 2026',
-    desc: 'A backend in Go supporting order processing and user authentication through REST APIs. Redis caches frequently accessed menu and user data, improving response times and reducing database load. Concurrent order processing with goroutines and channels handles multiple user requests at once.',
-    tags: ['Go', 'REST', 'Redis', 'Goroutines'],
+  { title: 'Restaurant Management System', period: 'Apr – May 2026',
+    desc: 'Built a Go-based backend supporting order processing and user authentication through REST APIs. Implemented Redis caching for frequently accessed menu and user data to reduce database load and improve response times. Used goroutines and channels for concurrent order processing.',
+    tags: ['Go', 'REST APIs', 'Redis', 'Goroutines'],
     url: 'https://github.com/hiten016' /* TODO: exact repo URL */ },
-  { title: 'RAG decision system', period: 'May to June 2026',
-    desc: 'Adaptive RAG system that detects user intent and emotional state and produces context-aware answers with Qwen3-4B. Hybrid retrieval (BM25, E5-Large, reranking) reaches 88.3% Recall@5; RAGAS faithfulness 0.84 and answer relevancy 0.81.',
-    tags: ['RAG', 'BM25', 'Reranking', 'Qwen3-4B', 'RAGAS'],
+  { title: 'RAG Decision System', period: 'May – June 2026',
+    desc: 'Built a Retrieval-Augmented Generation system that identifies user intent and emotional context to generate responses using Qwen3-4B. Implemented hybrid retrieval with BM25 and E5-Large embeddings, followed by reranking, achieving 88.3% Recall@5. Evaluated response quality using RAGAS, achieving 0.84 faithfulness and 0.81 answer relevancy.',
+    tags: ['Qwen3-4B', 'RAG', 'BM25', 'E5-Large', 'Reranking', 'RAGAS'],
     url: 'https://github.com/hiten016/Emotion-based-RAG' },
-  { title: 'Smart product pricing, Amazon ML Challenge', period: 'Oct 2025',
-    desc: 'A RoBERTa-Large regressor benchmarked against a multimodal fusion model with SigLIP image embeddings. A 1024-128-1 regression head on log1p prices reached 42.5% SMAPE and AIR 91 among 70K participants.',
-    tags: ['RoBERTa', 'SigLIP', 'Regression'],
+  { title: 'Smart Product Pricing – Amazon ML Challenge', period: 'Oct 2025',
+    desc: 'Developed and benchmarked a RoBERTa-Large regression model against a multimodal approach integrating SigLIP image embeddings for product price prediction. Designed a 1024–128–1 regression head trained with MSE loss on log1p-transformed prices, achieving 42.5% SMAPE and AIR 91 among 70K participants.',
+    tags: ['PyTorch', 'RoBERTa-Large', 'SigLIP', 'Multimodal Learning', 'Regression'],
     url: 'https://github.com/hiten016/MLChallenge2025' },
-  { title: 'Semantic webcrawler', period: 'June to July 2025',
-    desc: 'Reddit discussion analysis pipeline: PRAW crawling, Sentence-BERT embeddings and a FAISS index for similarity search, surfacing related discussions and recurring themes.',
-    tags: ['PRAW', 'Sentence-BERT', 'FAISS'],
+  { title: 'Semantic Webcrawler', period: 'June – July 2025',
+    desc: 'Built a Reddit discussion analysis pipeline using PRAW for data collection and Sentence-BERT for semantic representation. Indexed embeddings with FAISS to enable efficient similarity search, retrieve related discussions and identify recurring themes across conversations.',
+    tags: ['Python', 'PRAW', 'Sentence-BERT', 'FAISS', 'Semantic Search'],
     url: 'https://github.com/hiten016/Semantic-Webcrawler' },
 ]
 

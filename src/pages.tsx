@@ -19,7 +19,7 @@ function ProjectEntry({ p }: { p: Project }) {
   return (
     <Row when={p.period}>
       <h3>{p.title}</h3><p>{p.desc}</p>
-      <p className="meta">{p.tags.join(', ')} · <Ext href={p.url}>GitHub</Ext></p>
+      <p className="meta">Tech: {p.tags.join(', ')} · <Ext href={p.url}>GitHub</Ext></p>
     </Row>
   )
 }
