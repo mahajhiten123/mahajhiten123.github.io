@@ -75,11 +75,11 @@ export const achievements: { when: string; text: string }[] = [
 ]
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: 'Languages', items: ['C++', 'Python', 'Go', 'SQL', 'Verilog'] },
-  { group: 'ML and statistics', items: ['Scikit-learn', 'Regression', 'XGBoost', 'Decision trees', 'A/B testing', 'Hypothesis testing'] },
+  { group: 'Languages', items: ['C++', 'Python', 'Go', 'SQL'] },
+  { group: 'ML and statistics', items: ['NumPy', 'Pandas', 'Scikit-learn', 'Regression', 'XGBoost', 'Decision trees', 'A/B testing', 'Hypothesis testing'] },
   { group: 'Deep learning', items: ['PyTorch', 'Transformers', 'LLMs', 'Vision-language models', 'RAG'] },
   { group: 'Development', items: ['FastAPI', 'REST APIs', 'Redis', 'MongoDB', 'AWS', 'React.js'] },
-  { group: 'Hardware', items: ['Cadence Virtuoso', 'Xilinx Vivado', 'Verilog HDL'] },
+  { group: 'Hardware', items: ['Cadence Virtuoso', 'Xilinx Vivado'] },
 ]
 
 export const learning = [
