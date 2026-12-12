@@ -24,7 +24,7 @@ export const profiles = [
 ]
 
 export const about = [
-  'I am a Competitive Programmer and ML Engineer with strong interest in Vision Language Models and Applied Machine Learning. Previously I have worked as a Research Intern at IIT Delhi and an undergraduate teaching assistant at LNMIIT, and I have been active in hackathons, with ranks in the Adobe India Hackathon and the Amazon ML Challenge. Pupil on Codeforces and 1750 rated on LeetCode.',
+  'I am a Competitive Programmer (Pupil ranked on Codeforces) and ML Engineer with strong interest in Vision Language Models and Applied Machine Learning. Previously I worked as a Research Intern at IIT Delhi and an undergraduate teaching assistant for CC223 course at LNMIIT. I have been active in hackathons, with ranks in the Adobe India Hackathon (Top 5 %) and the Amazon ML Challenge (AIR-91).',
   'I generally write about ML concepts on Medium and solve maths puzzles on Matiks. Apart from ML, I also have hands-on experience with hardware layout design using Cadence Virtuoso and Vivado as part of my coursework.',
   'Looking forward to opportunities in MLE, Applied Scientist and SDE roles, and to connecting with enthusiastic people to discuss interesting problems in applied ML.',
 ]
@@ -84,7 +84,7 @@ export const skills: { group: string; items: string[] }[] = [
   { group: 'Languages', items: ['C++', 'Python', 'Go', 'SQL', 'Verilog'] },
   { group: 'ML and statistics', items: ['Scikit-learn', 'Regression', 'XGBoost', 'Decision trees', 'A/B testing', 'Hypothesis testing'] },
   { group: 'Deep learning', items: ['PyTorch', 'Transformers', 'LLMs', 'Vision-language models', 'RAG'] },
-  { group: 'Development', items: ['Go', 'FastAPI', 'REST APIs', 'Redis', 'MongoDB', 'AWS', 'React.js'] },
+  { group: 'Development', items: ['FastAPI', 'REST APIs', 'Redis', 'MongoDB', 'AWS', 'React.js'] },
   { group: 'Hardware', items: ['Cadence Virtuoso', 'Xilinx Vivado', 'Verilog HDL'] },
 ]
 
