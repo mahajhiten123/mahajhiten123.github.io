@@ -75,6 +75,6 @@ export const skills: { group: string; items: string[] }[] = [
   { group: 'Languages', items: ['C++', 'Python', 'SQL'] },
   { group: 'ML and statistics', items: ['NumPy', 'Pandas', 'Scikit-learn', 'Regression', 'XGBoost', 'Decision trees', 'A/B testing', 'Hypothesis testing'] },
   { group: 'Deep learning', items: ['PyTorch', 'Transformers', 'LLMs', 'Vision-language models', 'RAG'] },
-  { group: 'Development', items: ['FastAPI', 'REST APIs', 'Redis', 'MongoDB', 'AWS', 'React.js'] },
+  { group: 'Development', items: ['FastAPI', 'REST APIs', 'AWS', 'React.js'] },
   { group: 'Hardware', items: ['Cadence Virtuoso', 'Xilinx Vivado'] },
 ]
