@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { Achievements, Blog, Coding, Contact, Experience, Home, Post, Projects } from './pages'
+import { Achievements, Coding, Contact, Experience, Home, Projects } from './pages'
 import { me } from './data'
 
 const nav: [string, string][] = [
   ['About', '/'], ['Projects', '/projects'], ['Experience', '/experience'],
-  ['Achievements', '/achievements'], ['Coding', '/coding'], ['Blog', '/blog'], ['Contact', '/contact'],
+  ['Achievements', '/achievements'], ['Coding', '/coding'], ['Contact', '/contact'],
 ]
 
 function Shell() {
@@ -43,8 +43,6 @@ function Shell() {
           <Route path="/experience" element={<Experience />} />
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/coding" element={<Coding />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<Post />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<><h1>Page not found</h1><p><NavLink to="/">Go to the home page</NavLink></p></>} />
         </Routes>

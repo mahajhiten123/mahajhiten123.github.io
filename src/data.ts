@@ -20,7 +20,6 @@ export const profiles = [
   { label: 'Codeforces', handle: 'naruto77', href: 'https://codeforces.com/profile/naruto77' },
   { label: 'LeetCode', handle: 'naruto021', href: 'https://leetcode.com/u/QeO27ZBJOD/' },
   { label: 'CodeChef', handle: 'naruto021', href: 'https://www.codechef.com/users/naruto021' },
-  { label: 'Medium', handle: '@hiten016', href: 'https://medium.com/@hiten016' },
 ]
 
 export const about = [
@@ -82,15 +81,4 @@ export const skills: { group: string; items: string[] }[] = [
   { group: 'Deep learning', items: ['PyTorch', 'Transformers', 'LLMs', 'Vision-language models', 'RAG'] },
   { group: 'Development', items: ['FastAPI', 'REST APIs', 'Redis', 'MongoDB', 'AWS', 'React.js'] },
   { group: 'Hardware', items: ['Cadence Virtuoso', 'Xilinx Vivado'] },
-]
-
-export const learning = [
-  { title: 'CS224N Practice Notebooks', kind: 'Learning implementations', desc: 'Notebooks where I implement and practise ideas from Stanford’s CS224N (NLP with deep learning) as I learn them.', url: 'https://github.com/hiten016/CS224N-Practice-Notebooks' },
-  { title: 'LLM Reading List', kind: 'Research paper implementations', desc: 'A reading list of LLM papers, with implementations of the papers I work through.', url: 'https://github.com/hiten016/LLM_Reading_List' },
-]
-
-export const posts = [
-  { slug: 'rotary-position-embeddings', title: 'Rotary Position Embeddings (RoPE), explained by implementing them', date: 'Sept 10, 2026', readTime: 6,
-    excerpt: 'Why RoPE replaced learned and sinusoidal position embeddings in modern LLMs like Gemma and Llama, and how to implement it in a dozen lines of PyTorch.',
-    tags: ['transformers', 'rope', 'pytorch'], medium: 'https://medium.com/@hiten016' },
 ]

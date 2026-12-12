@@ -1,8 +1,6 @@
 import { FormEvent, ReactNode, useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import ReactMarkdown from 'react-markdown'
-import rope from './posts/rope.md?raw'
-import { about, achievements, handles, learning, me, posts, profiles, projects, roles, skills, work, Job, Project } from './data'
+import { Link } from 'react-router-dom'
+import { about, achievements, handles, me, profiles, projects, roles, skills, work, Job, Project } from './data'
 import { Icon } from './icons'
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
@@ -157,39 +155,6 @@ export const Coding = () => (
     </div>
   </>
 )
-
-export const Blog = () => (
-  <>
-    <h1>Blog</h1>
-    <p>Notes on ML concepts, learning implementations and paper implementations. More on <Ext href="https://medium.com/@hiten016">Medium</Ext>.</p>
-    <Section title="Learning and paper implementations">
-      {learning.map(l => (
-        <Row key={l.title} when={l.kind}><h3><Ext href={l.url}>{l.title}</Ext></h3><p>{l.desc}</p></Row>
-      ))}
-    </Section>
-    <Section title="Posts">
-      {posts.map(p => (
-        <Row key={p.slug} when={p.date} sub={`${p.readTime} min read`}>
-          <h3><Link to={`/blog/${p.slug}`}>{p.title}</Link></h3><p>{p.excerpt}</p><p className="meta">{p.tags.join(', ')}</p>
-        </Row>
-      ))}
-    </Section>
-  </>
-)
-
-export function Post() {
-  const { slug } = useParams()
-  const p = posts.find(x => x.slug === slug)
-  if (!p) return <><h1>Post not found</h1><p><Link to="/blog">Back to the blog</Link></p></>
-  return (
-    <article className="post">
-      <p className="meta"><Link to="/blog">Blog</Link> · {p.date} · {p.readTime} min read</p>
-      <h1>{p.title}</h1>
-      <ReactMarkdown>{rope}</ReactMarkdown>
-      <p><Ext href={p.medium}>Read on Medium</Ext></p>
-    </article>
-  )
-}
 
 export function Contact() {
   const [msg, setMsg] = useState('')
