@@ -51,9 +51,11 @@ export const projects: Project[] = [
 
 export type Job = { when: string; place: string; title: string; org: string; points: string[] }
 export const work: Job[] = [
-  { when: 'May 2026 to present', place: 'Gurugram, Haryana', title: 'Product Intern and Summer Intern', org: 'Oorja On Move Infra Pvt. Ltd.',
-    points: ['Product Intern: developed customer-facing product journeys for solar installation, maintenance and cleaning services, structuring service discovery and booking flows around customer needs and operational workflows.',
-      'Summer Intern: built a PV System Tracking platform giving solar operators real-time monitoring, reports, weather-based forecasting and automated anomaly alerts, and integrated an AI assistant for faster access to operational insights.'] },
+  { when: 'Aug – Dec 2026', place: 'Gurugram, Haryana', title: 'Product Development Intern', org: 'Oorja On Move Infra Pvt. Ltd.',
+    points: ['Developed customer-facing product journeys for solar installation, maintenance and cleaning services, structuring service discovery and booking workflows around customer requirements and operational processes.'] },
+  { when: 'May – July 2026', place: 'Gurugram, Haryana', title: 'Summer Intern', org: 'Oorja On Move Infra Pvt. Ltd.',
+    points: ['Built a PV System Tracking platform providing solar operators with real-time monitoring, performance reports, weather-based forecasting and automated anomaly alerts.',
+      'Integrated an AI assistant to enable faster access to operational insights.'] },
   { when: 'Aug to Sept 2025', place: 'Amazon', title: 'Amazon ML Summer School', org: 'Selected among the top 3,000 participants nationwide',
     points: ['Advanced coursework in machine learning, deep learning, generative AI and recommendation systems.'] },
   { when: 'May to July 2025', place: 'New Delhi', title: 'Summer Research Intern', org: 'Indian Institute of Technology Delhi',
