@@ -212,7 +212,7 @@ export function Contact() {
   return (
     <>
       <h1>Contact me</h1>
-      <p>Hiring for search, ranking or recommendation? Send a note and I will reply.</p>
+      <p>Hiring for SDE, MLE or Data Scientist roles? Send a note and I will reply.</p>
       <div className="two">
         <form onSubmit={submit}>
           <label>Name<input name="name" required autoComplete="name" /></label>
