@@ -41,7 +41,7 @@ export function Home() {
           {about.map(t => <p key={t}>{t}</p>)}
           <p className="links">
             <Link to="/contact">Contact me</Link> · <a href={`${import.meta.env.BASE_URL}cv.pdf`} target="_blank" rel="noopener noreferrer">CV</a> ·{' '}
-            <Ext href="https://github.com/hiten016">GitHub</Ext> · <Ext href="https://linkedin.com/in/hitenm16">LinkedIn</Ext> · <Ext href="https://medium.com/@hiten016">Medium</Ext>
+            <Ext href="https://github.com/hiten016">GitHub</Ext> · <Ext href="https://linkedin.com/in/hitenm16">LinkedIn</Ext>
           </p>
         </div>
         {photo && <img className="photo" src={`${import.meta.env.BASE_URL}photo.jpg`} alt={me.name} onError={() => setPhoto(false)} />}
