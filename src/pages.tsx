@@ -40,7 +40,6 @@ export function Home() {
         <div>
           <h1>{me.name}</h1>
           <p className="tag">Open to SDE/MLE/Data Science roles</p>
-          <p className="meta">Interested in Applied ML, Search and Recommendation</p>
           {about.map(t => <p key={t}>{t}</p>)}
           <p className="links">
             <Link to="/contact">Contact me</Link> · <a href={`${import.meta.env.BASE_URL}cv.pdf`} target="_blank" rel="noopener noreferrer">CV</a> ·{' '}
