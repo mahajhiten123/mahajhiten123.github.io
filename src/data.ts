@@ -24,7 +24,7 @@ export const profiles = [
 ]
 
 export const about = [
-  'Final year BTech student in Electronics and Communication Engineering at LNMIIT. I am a competitive programmer and also interested in Vision Language Models and Applied ML roles. Previously I have worked as a Research Intern at IIT Delhi and an undergraduate teaching assistant at LNMIIT, and I have been active in hackathons, with ranks in the Adobe India Hackathon and the Amazon ML Challenge. Pupil on Codeforces and 1750 rated on LeetCode.',
+  'I am a Competitive Programmer and ML Engineer with strong interest in Vision Language Models and Applied Machine Learning. Previously I have worked as a Research Intern at IIT Delhi and an undergraduate teaching assistant at LNMIIT, and I have been active in hackathons, with ranks in the Adobe India Hackathon and the Amazon ML Challenge. Pupil on Codeforces and 1750 rated on LeetCode.',
   'I generally write about ML concepts on Medium and solve maths puzzles on Matiks. Apart from ML, I also have hands-on experience with hardware layout design using Cadence Virtuoso and Vivado as part of my coursework.',
   'Looking forward to opportunities in MLE, Applied Scientist and SDE roles, and to connecting with enthusiastic people to discuss interesting problems in applied ML.',
 ]
