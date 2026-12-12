@@ -1,0 +1,35 @@
+# category groups the cards on /projects/
+# `tags` are small labels on each card; `url` is the GitHub repo.
+
+- title: "PaliGemma from Scratch"
+  category: "generative AI"
+  period: "Aug - Sept 2026"
+  description: "Google's PaliGemma VLM implemented from scratch in PyTorch: SigLIP vision encoder + Gemma decoder, with RoPE, GQA, RMSNorm, KV-cache, causal self-attention and autoregressive decoding. Supports image captioning and visual question answering."
+  tags: [PyTorch, SigLIP, Gemma, VLM]
+  # TODO: replace with the exact repo URL, e.g. https://github.com/hiten016/<repo-name>
+  url: "https://github.com/hiten016"
+  icon: "fa-eye"
+
+- title: "RAG Decision System"
+  category: "generative AI"
+  period: "May - June 2026"
+  description: "Adaptive RAG system that detects user intent and emotional state to produce context-aware answers with Qwen3-4B. Hybrid retrieval (BM25 + E5-Large + reranking) reaches 88.3% Recall@5; RAGAS faithfulness 0.84, answer relevancy 0.81."
+  tags: [RAG, Qwen3-4B, BM25, RAGAS]
+  url: "https://github.com/hiten016/Emotion-based-RAG"
+  icon: "fa-magnifying-glass"
+
+- title: "Smart Product Pricing - Amazon ML Challenge"
+  category: "applied ML"
+  period: "Oct 2025"
+  description: "RoBERTa-Large regressor vs. a multimodal fusion model with SigLIP image embeddings for price prediction. Deep regression head (1024-128-1) on log1p prices: 42.5% SMAPE, AIR 91 among 70K participants."
+  tags: [RoBERTa, SigLIP, Regression]
+  url: "https://github.com/hiten016/MLChallenge2025"
+  icon: "fa-tags"
+
+- title: "Semantic Webcrawler"
+  category: "applied ML"
+  period: "June - July 2025"
+  description: "Reddit discussion analysis pipeline: PRAW crawling, Sentence-BERT embeddings, and FAISS indexing for similarity search, surfacing related discussions and recurring themes."
+  tags: [PRAW, Sentence-BERT, FAISS]
+  url: "https://github.com/hiten016/Semantic-Webcrawler"
+  icon: "fa-spider"

@@ -1,0 +1,10 @@
+- group: "Languages"
+  items: ["C++", "Python", "Go", "SQL", "Verilog"]
+- group: "ML / Statistics"
+  items: ["Scikit-learn", "Regression", "XGBoost", "A/B Testing", "Hypothesis Testing"]
+- group: "Deep Learning"
+  items: ["PyTorch", "Transformers", "LLM", "Vision Language Models", "RAG"]
+- group: "Backend"
+  items: ["FastAPI", "REST API", "MongoDB", "Redis", "AWS"]
+- group: "Hardware Tools"
+  items: ["Cadence Virtuoso", "Xilinx Vivado", "Verilog HDL"]

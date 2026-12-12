@@ -1,0 +1,763 @@
+// =========================================
+// Variables
+// =========================================
+$accent:        #b000b8;
+$accent-light:  #d946ef;
+$accent-dark:   #7e0082;
+$text:          #212121;
+$text-muted:    #666;
+$text-light:    #999;
+$bg:            #fff;
+$bg-subtle:     #f9f9f9;
+$border:        #e8e8e8;
+$link:          $accent;
+
+$font-sans:     'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-mono:     'JetBrains Mono', 'Fira Code', monospace;
+$font-serif:    'Georgia', serif;
+
+$radius:        6px;
+$radius-sm:     4px;
+$nav-height:    52px;
+
+// =========================================
+// Base
+// =========================================
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: $font-sans;
+  font-size: 14px;
+  line-height: 1.7;
+  color: $text;
+  background: $bg;
+}
+
+a {
+  color: $link;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+img { max-width: 100%; }
+
+// =========================================
+// Nav
+// =========================================
+nav.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $border;
+  height: $nav-height;
+  display: flex;
+  align-items: center;
+
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    font-size: 15px;
+    font-weight: 400;
+    color: $text;
+    text-decoration: none;
+    .first { font-weight: 700; }
+    &:hover { text-decoration: none; }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    a {
+      font-size: 13px;
+      color: $text-muted;
+      text-decoration: none;
+      transition: color 0.15s;
+      &:hover, &.active { color: $accent; }
+    }
+  }
+}
+
+// =========================================
+// Layout
+// =========================================
+.page-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.page-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+}
+
+// =========================================
+// About / Home
+// =========================================
+.about-hero {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 3rem;
+  align-items: start;
+  margin-bottom: 3rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    .about-photo { order: -1; }
+  }
+}
+
+.about-name {
+  font-size: 2rem;
+  font-weight: 400;
+  margin: 0 0 0.25rem;
+  .first { font-weight: 700; }
+}
+
+.about-tagline {
+  font-size: 13px;
+  color: $text-muted;
+  margin: 0 0 1.25rem;
+}
+
+.about-bio {
+  font-size: 14px;
+  color: $text;
+  p { margin: 0 0 0.9rem; }
+}
+
+.about-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: $font-mono;
+  font-size: 12px;
+  color: $text-muted;
+  background: $bg-subtle;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  padding: 0.3rem 0.6rem;
+  margin-top: 1rem;
+}
+
+.about-photo {
+  img {
+    width: 100%;
+    border-radius: $radius;
+    display: block;
+  }
+}
+
+// =========================================
+// Section headers
+// =========================================
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: $text;
+  margin: 0 0 1.5rem;
+}
+
+.home-section { margin-bottom: 3rem; }
+
+// =========================================
+// News
+// =========================================
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid $border;
+    font-size: 13.5px;
+    &:last-child { border-bottom: none; }
+  }
+
+  .news-date {
+    min-width: 90px;
+    color: $text-muted;
+    font-size: 12.5px;
+    padding-top: 0.1rem;
+  }
+}
+
+// =========================================
+// Latest posts (home)
+// =========================================
+.post-list-home {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid $border;
+    font-size: 13.5px;
+    &:last-child { border-bottom: none; }
+  }
+
+  .post-date {
+    min-width: 90px;
+    color: $text-muted;
+    font-size: 12.5px;
+    padding-top: 0.1rem;
+  }
+}
+
+// =========================================
+// Publications (home + page)
+// =========================================
+.pub-card {
+  display: flex;
+  gap: 1.2rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid $border;
+  &:last-child { border-bottom: none; }
+
+  .pub-thumb {
+    width: 70px;
+    min-width: 70px;
+    img {
+      width: 100%;
+      border: 1px solid $border;
+      border-radius: $radius-sm;
+    }
+  }
+
+  .pub-info {
+    flex: 1;
+  }
+
+  .pub-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: $text;
+    margin: 0 0 0.25rem;
+    a { color: $text; &:hover { color: $accent; } }
+  }
+
+  .pub-authors {
+    font-size: 12.5px;
+    color: $text-muted;
+    margin: 0 0 0.2rem;
+  }
+
+  .pub-venue {
+    font-size: 12px;
+    color: $text-muted;
+    font-style: italic;
+    margin: 0 0 0.5rem;
+  }
+
+  .pub-links {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+
+    a {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      border: 1px solid $accent;
+      color: $accent;
+      padding: 0.15rem 0.55rem;
+      border-radius: $radius-sm;
+      text-decoration: none;
+      transition: all 0.15s;
+      &:hover {
+        background: $accent;
+        color: #fff;
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+// Publications page
+.pub-year-marker {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: $border;
+  text-align: right;
+  margin: 2rem 0 0.5rem;
+  line-height: 1;
+}
+
+.pub-filter {
+  width: 100%;
+  max-width: 400px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid $border;
+  border-radius: $radius;
+  font-size: 13px;
+  font-family: $font-sans;
+  outline: none;
+  margin-bottom: 1.5rem;
+  &:focus { border-color: $accent; }
+}
+
+// =========================================
+// Blog
+// =========================================
+.blog-header {
+  text-align: center;
+  padding: 2rem 0 3rem;
+
+  h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: $accent;
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    color: $text-muted;
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+.blog-posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.blog-post-item {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid $border;
+  align-items: flex-start;
+
+  &:last-child { border-bottom: none; }
+
+  .post-body { flex: 1; }
+
+  .post-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 0 0 0.4rem;
+    a { color: $text; &:hover { color: $accent; } }
+  }
+
+  .post-excerpt {
+    font-size: 13px;
+    color: $text-muted;
+    margin: 0 0 0.5rem;
+    line-height: 1.6;
+  }
+
+  .post-meta {
+    font-size: 12px;
+    color: $text-light;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .post-tag {
+    background: $bg-subtle;
+    border: 1px solid $border;
+    border-radius: 3px;
+    padding: 0.1rem 0.4rem;
+    font-size: 11px;
+    color: $text-muted;
+    &::before { content: '#'; }
+  }
+
+  .post-thumb {
+    width: 130px;
+    min-width: 130px;
+    img {
+      width: 100%;
+      height: 85px;
+      object-fit: cover;
+      border-radius: $radius;
+    }
+  }
+}
+
+// Single post
+.post-page {
+  .post-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid $border;
+  }
+
+  .post-title-lg {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0 0 0.75rem;
+    line-height: 1.3;
+  }
+
+  .post-content {
+    font-size: 15px;
+    line-height: 1.85;
+    h2 { font-size: 1.3rem; margin-top: 2rem; }
+    h3 { font-size: 1.1rem; margin-top: 1.5rem; }
+    pre { background: $bg-subtle; padding: 1rem; border-radius: $radius; overflow-x: auto; }
+    code { font-family: $font-mono; font-size: 13px; }
+    blockquote {
+      border-left: 3px solid $accent;
+      margin: 0;
+      padding-left: 1rem;
+      color: $text-muted;
+    }
+  }
+}
+
+// =========================================
+// Projects
+// =========================================
+.projects-page {
+  h1 { font-size: 1.6rem; font-weight: 300; margin-bottom: 0.25rem; }
+  .subtitle { color: $text-muted; font-size: 13px; margin-bottom: 2rem; }
+}
+
+.project-category {
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: $text-light;
+  text-align: right;
+  margin: 2rem 0 0.75rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+
+  @media (max-width: 700px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 440px) { grid-template-columns: 1fr; }
+}
+
+.project-card {
+  border: 1px solid $border;
+  border-radius: $radius;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+  text-decoration: none !important;
+  color: $text;
+  display: block;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    text-decoration: none;
+  }
+
+  .card-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+    background: $bg-subtle;
+  }
+
+  .card-body {
+    padding: 0.85rem;
+  }
+
+  .card-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    margin: 0 0 0.3rem;
+    color: $text;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: $text-muted;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+// =========================================
+// CV
+// =========================================
+.cv-page {
+  position: relative;
+
+  .cv-pdf-link {
+    position: absolute;
+    top: 0;
+    right: 0;
+    img { width: 36px; }
+  }
+
+  h1 { font-size: 1.6rem; font-weight: 300; margin-bottom: 2rem; }
+}
+
+.cv-sidebar {
+  position: sticky;
+  top: calc(#{$nav-height} + 2rem);
+  font-size: 12.5px;
+
+  a {
+    display: block;
+    color: $text-muted;
+    text-decoration: none;
+    padding: 0.2rem 0;
+    border-left: 2px solid transparent;
+    padding-left: 0.75rem;
+    transition: all 0.15s;
+    &:hover, &.active {
+      color: $accent;
+      border-left-color: $accent;
+    }
+  }
+}
+
+.cv-layout {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 3rem;
+  align-items: start;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    .cv-sidebar { display: none; }
+  }
+}
+
+.cv-section {
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 1.25rem;
+  }
+}
+
+.cv-basics {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1.5rem;
+  font-size: 13px;
+
+  .label { color: $text-muted; }
+  .value { color: $text; }
+}
+
+.cv-entry {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid $border;
+  font-size: 13px;
+  &:last-child { border-bottom: none; padding-bottom: 0; }
+  &:first-child { padding-top: 0; }
+
+  @media (max-width: 500px) { grid-template-columns: 1fr; }
+}
+
+.cv-date-badge {
+  display: inline-block;
+  background: $accent;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  font-family: $font-mono;
+  white-space: nowrap;
+}
+
+.cv-location {
+  display: block;
+  font-size: 11px;
+  color: $text-muted;
+  margin-top: 0.3rem;
+}
+
+.cv-entry-title {
+  font-weight: 600;
+  color: $accent;
+  margin: 0 0 0.2rem;
+  font-size: 13.5px;
+}
+
+.cv-entry-org {
+  color: $text;
+  margin: 0 0 0.15rem;
+  font-size: 13px;
+}
+
+.cv-entry-field {
+  color: $text-muted;
+  font-style: italic;
+  font-size: 12.5px;
+  margin: 0 0 0.5rem;
+}
+
+.cv-bullets {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 12.5px;
+  color: $text-muted;
+  li { margin-bottom: 0.15rem; }
+}
+
+// =========================================
+// Footer
+// =========================================
+footer.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 11.5px;
+  color: $text-light;
+  border-top: 1px solid $border;
+  margin-top: 4rem;
+}
+
+// =========================================
+// Social icons
+// =========================================
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s;
+    &:hover { background: $accent; }
+  }
+}
+
+// =========================================
+// Utilities
+// =========================================
+.mt-0 { margin-top: 0 !important; }
+.divider {
+  border: none;
+  border-top: 1px solid $border;
+  margin: 2rem 0;
+}
+
+// =========================================
+// Additions: avatar, chips, contact, coding, nav wrap
+// =========================================
+.avatar {
+  width: 100%;
+  aspect-ratio: 220 / 280;
+  border-radius: $radius;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background: linear-gradient(135deg, $accent-dark, $accent-light);
+}
+
+.chips { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
+.chip {
+  display: inline-block;
+  font-family: $font-mono;
+  font-size: 11px;
+  line-height: 1.6;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid $border;
+  border-radius: 999px;
+  background: $bg-subtle;
+  color: $text-muted;
+  &.chip-hw { border-color: $accent; color: $accent; background: rgba($accent, 0.06); }
+}
+.skill-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  margin-bottom: 0.7rem;
+  font-size: 13px;
+  @media (max-width: 560px) { grid-template-columns: 1fr; gap: 0.25rem; }
+}
+.skill-group { color: $text-light; }
+
+.contact-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem 2rem;
+  font-size: 13.5px;
+  @media (max-width: 640px) { grid-template-columns: 1fr; }
+  li { display: flex; align-items: center; gap: 0.7rem; }
+  i { width: 16px; text-align: center; color: $accent; }
+}
+
+.project-grid-2 { grid-template-columns: repeat(2, 1fr); @media (max-width: 640px) { grid-template-columns: 1fr; } }
+.project-card {
+  .card-icon {
+    display: flex; align-items: center; justify-content: center;
+    height: 90px; font-size: 1.8rem; color: $accent;
+    background: linear-gradient(135deg, rgba($accent, 0.05), rgba($accent-light, 0.12));
+  }
+  .card-meta { font-family: $font-mono; font-size: 11px; color: $text-light; margin: 0 0 0.4rem; }
+  .card-tags { margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+}
+
+.coding-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0 2.5rem;
+  @media (max-width: 760px) { grid-template-columns: 1fr; } }
+.coding-card {
+  border: 1px solid $border; border-radius: $radius; padding: 1.1rem 1.2rem;
+  h3 { margin: 0 0 0.15rem; font-size: 15px; font-weight: 600; }
+  .handle { font-family: $font-mono; font-size: 12px; color: $text-light; margin: 0 0 0.9rem; }
+  .stat { display: flex; justify-content: space-between; font-size: 13px; padding: 0.25rem 0; border-top: 1px solid $border; }
+  .stat span:first-child { color: $text-muted; }
+  .btn { display: inline-block; margin-top: 0.8rem; font-size: 12.5px; border: 1px solid $accent; border-radius: $radius-sm; padding: 0.2rem 0.7rem; }
+  .btn:hover { background: $accent; color: #fff; text-decoration: none; }
+}
+
+nav.site-nav { .nav-inner { gap: 1rem; flex-wrap: wrap; } .nav-links { flex-wrap: wrap; gap: 1rem; } }
+@media (max-width: 560px) {
+  nav.site-nav { height: auto; padding: 0.4rem 0; }
+  .page-content { padding: 1.5rem 1.1rem; }
+}
+
+pre { overflow-x: auto; max-width: 100%; }
+.post-content, .post-meta { overflow-wrap: anywhere; }

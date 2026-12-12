@@ -1,0 +1,27 @@
+---
+layout: default
+title: projects
+permalink: /projects/
+---
+<div class="page-content projects-page">
+  <h1>projects</h1>
+  <p class="subtitle">Things I've built &mdash; most are on <a href="https://github.com/{{ site.social.github }}" target="_blank" rel="noopener">GitHub</a>.</p>
+
+  {% assign groups = site.data.projects | group_by: "category" %}
+  {% for g in groups %}
+  <p class="project-category">{{ g.name }}</p>
+  <div class="project-grid project-grid-2">
+    {% for project in g.items %}
+    <a href="{{ project.url }}" class="project-card" target="_blank" rel="noopener">
+      <div class="card-img card-icon"><i class="fas {{ project.icon | default: 'fa-code' }}"></i></div>
+      <div class="card-body">
+        <p class="card-title">{{ project.title }}</p>
+        <p class="card-meta">{{ project.period }}</p>
+        <p class="card-desc">{{ project.description }}</p>
+        <p class="card-tags">{% for t in project.tags %}<span class="chip">{{ t }}</span>{% endfor %}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>

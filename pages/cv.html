@@ -1,0 +1,133 @@
+---
+layout: default
+title: cv
+permalink: /cv/
+---
+<div class="page-content">
+<div class="cv-layout">
+
+  <aside class="cv-sidebar">
+    <a href="#basics">Basics</a>
+    <a href="#education">Education</a>
+    <a href="#work">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#responsibility">Responsibility</a>
+  </aside>
+
+  <div class="cv-main" style="position:relative;">
+
+    <a class="cv-pdf-link" href="{{ '/assets/cv.pdf' | relative_url }}" target="_blank" title="Download PDF">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="36" height="36" rx="4" fill="#b000b8"/>
+        <text x="18" y="23" text-anchor="middle" fill="white" font-size="11" font-family="Inter,sans-serif" font-weight="700">PDF</text>
+      </svg>
+    </a>
+
+    <h1 style="font-size:1.6rem;font-weight:300;margin-bottom:2rem;">CV</h1>
+
+    <section class="cv-section" id="basics">
+      <h2>Basics</h2>
+      <div class="cv-basics">
+        <span class="label">Name</span>   <span class="value">Hiten Mahajan</span>
+        <span class="label">Email</span>  <span class="value"><a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
+        <span class="label">Phone</span>  <span class="value"><a href="tel:{{ site.phone }}">{{ site.phone_display }}</a></span>
+        <span class="label">Location</span><span class="value">{{ site.location }}</span>
+        <span class="label">Seeking</span><span class="value">MLE / Applied Scientist / SDE roles</span>
+      </div>
+    </section>
+
+    <section class="cv-section" id="education">
+      <h2>Education</h2>
+      <div class="cv-entry">
+        <div><span class="cv-date-badge">2023.07 – 2027.05</span><span class="cv-location">📍 Jaipur, Rajasthan</span></div>
+        <div>
+          <p class="cv-entry-title">Bachelor of Technology (B.Tech.)</p>
+          <p class="cv-entry-org">The LNM Institute of Information Technology</p>
+          <p class="cv-entry-field">Electronics and Communication Engineering</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-section" id="work">
+      <h2>Experience</h2>
+
+      <div class="cv-entry">
+        <div><span class="cv-date-badge">2026.05 – Present</span><span class="cv-location">📍 Gurugram, Haryana</span></div>
+        <div>
+          <p class="cv-entry-title">Product Intern &amp; Summer Intern</p>
+          <p class="cv-entry-org">Oorja On Move Infra Pvt. Ltd.</p>
+          <ul class="cv-bullets">
+            <li><strong>Product Intern:</strong> developed customer-facing product journeys for solar installation, maintenance and cleaning services; structured service discovery and booking flows around customer needs, connecting requirements with operational workflows.</li>
+            <li><strong>Summer Intern:</strong> developed a PV System Tracking platform giving solar operators real-time monitoring, actionable reports, weather-based forecasting and automated anomaly alerts; integrated an AI assistant for faster access to operational insights.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <div><span class="cv-date-badge">2025.05 – 2025.07</span><span class="cv-location">📍 New Delhi</span></div>
+        <div>
+          <p class="cv-entry-title">Summer Research Intern</p>
+          <p class="cv-entry-org">Indian Institute of Technology Delhi</p>
+          <ul class="cv-bullets">
+            <li>Built Python pipelines for large-scale Reddit data collection and preprocessing to support low-resource NLP research.</li>
+            <li>Curated benchmark datasets for emotion classification, toxicity detection and hate-speech detection across low-resource languages.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <div><span class="cv-date-badge">2025.08 – 2025.09</span></div>
+        <div>
+          <p class="cv-entry-title">Amazon ML Summer School 2025</p>
+          <ul class="cv-bullets">
+            <li>Selected among the top 3,000 participants nationwide.</li>
+            <li>Advanced coursework in machine learning, deep learning, generative AI and recommendation systems.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-section" id="projects">
+      <h2>Projects</h2>
+      {% for p in site.data.projects %}
+      <div class="cv-entry">
+        <div><span class="cv-date-badge">{{ p.period }}</span></div>
+        <div>
+          <p class="cv-entry-title"><a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a></p>
+          <p class="cv-entry-field" style="font-size:12.5px;">{{ p.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section class="cv-section" id="skills">
+      <h2>Skills</h2>
+      <div style="font-size:13px;display:grid;grid-template-columns:130px 1fr;gap:0.5rem 1rem;">
+        {% for g in site.data.skills %}
+        <span style="color:#999;">{{ g.group }}</span><span>{{ g.items | join: ", " }}</span>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="cv-section" id="achievements">
+      <h2>Achievements</h2>
+      <ul class="cv-bullets">
+        <li>Amazon ML Challenge 2025: AIR 91 among 70K teams.</li>
+        <li>Top 5% in Adobe India Hackathon 2025 among 95K teams in India.</li>
+        <li>Qualified for Round 2 of Flipkart Grid Hackathon 2025.</li>
+      </ul>
+    </section>
+
+    <section class="cv-section" id="responsibility">
+      <h2>Positions of Responsibility</h2>
+      <ul class="cv-bullets">
+        <li><strong>Undergraduate Teaching Assistant</strong> (Introduction to AI/ML, CC223): conducted programming labs under Prof. Nishant Gupta.</li>
+        <li><strong>Teaching Volunteer, NSS LNMIIT:</strong> taught basic mathematics to secondary school students in a nearby community.</li>
+      </ul>
+    </section>
+
+  </div>
+</div>
+</div>
