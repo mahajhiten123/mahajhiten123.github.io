@@ -40,7 +40,7 @@ export function Home() {
         <div>
           <h1>{me.name}</h1>
           <p className="tag">Open to SDE/MLE/Applied Science roles</p>
-          <p className="meta">Interested in Applied ML and Post-training</p>
+          <p className="meta">Interested in Applied ML, Search and Recommendation</p>
           {about.map(t => <p key={t}>{t}</p>)}
           <p className="links">
             <Link to="/contact">Contact me</Link> · <a href={`${import.meta.env.BASE_URL}cv.pdf`} target="_blank" rel="noopener noreferrer">CV</a> ·{' '}
@@ -212,7 +212,7 @@ export function Contact() {
   return (
     <>
       <h1>Contact me</h1>
-      <p>Hiring for search, ranking, recommendation or post-training? Send a note and I will reply.</p>
+      <p>Hiring for search, ranking or recommendation? Send a note and I will reply.</p>
       <div className="two">
         <form onSubmit={submit}>
           <label>Name<input name="name" required autoComplete="name" /></label>
