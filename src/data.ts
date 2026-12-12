@@ -18,7 +18,7 @@ export const handles: { label: string; text: string; href: string; icon: 'mail' 
 
 export const profiles = [
   { label: 'Codeforces', handle: 'naruto77', href: 'https://codeforces.com/profile/naruto77' },
-  { label: 'LeetCode', handle: 'QeO27ZBJOD', href: 'https://leetcode.com/u/QeO27ZBJOD/' },
+  { label: 'LeetCode', handle: 'naruto021', href: 'https://leetcode.com/u/QeO27ZBJOD/' },
   { label: 'CodeChef', handle: 'naruto021', href: 'https://www.codechef.com/users/naruto021' },
   { label: 'Medium', handle: '@hiten016', href: 'https://medium.com/@hiten016' },
 ]
