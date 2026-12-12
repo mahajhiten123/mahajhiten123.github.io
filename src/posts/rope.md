@@ -1,14 +1,4 @@
----
-layout: post
-title: "Rotary Position Embeddings (RoPE), explained by implementing them"
-date: 2026-09-10
-read_time: 6
-tags: [transformers, rope, pytorch]
-medium_url: "https://medium.com/@hiten016"
-excerpt: "Why RoPE replaced learned and sinusoidal position embeddings in modern LLMs like Gemma and Llama, and how to implement it in a dozen lines of PyTorch."
----
-
-*Companion write-up to my Medium post on RoPE, written while building [PaliGemma from scratch]({{ '/projects/' | relative_url }}).*
+*Companion write-up to my Medium post on RoPE, written while building [PaliGemma from scratch](#/projects).*
 
 Attention is permutation-invariant: without position information, "dog bites man" and "man bites dog" look identical to a transformer. Early models added a position vector to each token embedding. **RoPE** instead rotates the query and key vectors by an angle that depends on the token's position.
 

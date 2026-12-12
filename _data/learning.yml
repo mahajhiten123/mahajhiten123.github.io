@@ -1,8 +1,0 @@
-- title: "CS224N Practice Notebooks"
-  kind: "Learning implementations"
-  description: "Notebooks where I implement and practise the ideas from Stanford's CS224N (NLP with deep learning) as I learn them."
-  url: "https://github.com/hiten016/CS224N-Practice-Notebooks"
-- title: "LLM Reading List"
-  kind: "Research paper implementations"
-  description: "A reading list of LLM papers, with implementations of the papers I work through."
-  url: "https://github.com/hiten016/LLM_Reading_List"

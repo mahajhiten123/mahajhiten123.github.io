@@ -1,40 +1,13 @@
----
-layout: default
-title: About
-permalink: /
----
-<section class="hero">
-<div>
-<h1 class="name">Hiten<br><em>Mahajan</em></h1>
-<p class="lead">I build search, retrieval and vision-language systems, from transformer internals to the API that serves them.</p>
-<p class="teams" aria-label="Teams I want to work on"><span>Search</span><span>Ranking</span><span>Recommendation</span><span>Post-training</span></p>
-<p class="cta"><a class="btn" href="{{ '/projects/' | relative_url }}">See my projects</a><a class="btn alt" href="{{ '/contact/' | relative_url }}">Contact me</a></p>
-</div>
-<aside class="id">
-{% if site.photo %}<img src="{{ site.photo | relative_url }}" alt="Hiten Mahajan">{% else %}<div class="mono" aria-hidden="true">HM</div>{% endif %}
-<p class="open">Open to SDE, MLE and Applied Science roles</p>
-<dl><dt>Studying</dt><dd>B.Tech ECE, LNMIIT, class of 2027</dd><dt>Based in</dt><dd>{{ site.location }}</dd></dl>
-</aside>
-</section>
-
-<section class="block" id="about">
-<h2>About</h2>
-<div class="prose">
-<p class="big">Open to SDE/MLE/Applied Science roles.</p>
-<p>Final year BTech student in Electronics and Communication Engineering at LNMIIT. I am a competitive programmer and also interested in Vision Language Models and Applied ML roles. Previously I have worked as a Research Intern at IIT Delhi and an undergraduate teaching assistant at LNMIIT, and I have been active in hackathons, with ranks in the Adobe India Hackathon and the Amazon ML Challenge. Pupil on Codeforces and 1750 rated on LeetCode.</p>
-<p>I generally write about ML concepts on Medium and solve maths puzzles on Matiks. Apart from ML, I also have hands-on experience with hardware layout design using Cadence Virtuoso and Vivado as part of my coursework.</p>
-<p>Looking forward to opportunities in MLE, Applied Scientist and SDE roles, and to connecting with enthusiastic people to discuss interesting problems in applied ML.</p>
-</div></section>
-
-<section class="block">
-<h2>Selected projects</h2>
-{% for p in site.data.projects limit:3 %}
-<article class="item"><div class="when">{{ p.period }}</div><div><h3>{{ p.title }}</h3><p>{{ p.description }}</p></div></article>
-{% endfor %}
-<p><a class="more" href="{{ '/projects/' | relative_url }}">All projects</a></p>
-</section>
-
-<section class="block">
-<h2>Skills</h2>
-<dl class="skills">{% for g in site.data.skills %}<dt>{{ g.group }}</dt><dd>{% for i in g.items %}<span{% if g.group == 'Hardware' %} class="hw"{% endif %}>{{ i }}</span>{% endfor %}</dd>{% endfor %}</dl>
-</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiten Mahajan</title>
+<meta name="description" content="Hiten Mahajan, final-year ECE student at LNMIIT. Applied ML: search, ranking, recommendation, vision-language models. Open to SDE, MLE and Applied Science roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+</head>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>
