@@ -30,10 +30,6 @@ export const about = [
 
 export type Project = { title: string; period: string; desc: string; tags: string[]; url: string }
 export const projects: Project[] = [
-  { title: 'Restaurant Management System', period: 'Apr – May 2026',
-    desc: 'Built a Go-based backend supporting order processing and user authentication through REST APIs. Implemented Redis caching for frequently accessed menu and user data to reduce database load and improve response times. Used goroutines and channels for concurrent order processing.',
-    tags: ['Go', 'REST APIs', 'Redis', 'Goroutines'],
-    url: 'https://github.com/hiten016' /* TODO: exact repo URL */ },
   { title: 'RAG Decision System', period: 'May – June 2026',
     desc: 'Built a Retrieval-Augmented Generation system that identifies user intent and emotional context to generate responses using Qwen3-4B. Implemented hybrid retrieval with BM25 and E5-Large embeddings, followed by reranking, achieving 88.3% Recall@5. Evaluated response quality using RAGAS, achieving 0.84 faithfulness and 0.81 answer relevancy.',
     tags: ['Qwen3-4B', 'RAG', 'BM25', 'E5-Large', 'Reranking', 'RAGAS'],
@@ -76,7 +72,7 @@ export const achievements: { when: string; text: string }[] = [
 ]
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: 'Languages', items: ['C++', 'Python', 'Go', 'SQL'] },
+  { group: 'Languages', items: ['C++', 'Python', 'SQL'] },
   { group: 'ML and statistics', items: ['NumPy', 'Pandas', 'Scikit-learn', 'Regression', 'XGBoost', 'Decision trees', 'A/B testing', 'Hypothesis testing'] },
   { group: 'Deep learning', items: ['PyTorch', 'Transformers', 'LLMs', 'Vision-language models', 'RAG'] },
   { group: 'Development', items: ['FastAPI', 'REST APIs', 'Redis', 'MongoDB', 'AWS', 'React.js'] },
