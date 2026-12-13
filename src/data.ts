@@ -72,9 +72,10 @@ export const achievements: { when: string; text: string }[] = [
 ]
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: 'Languages', items: ['C++', 'Python', 'SQL'] },
+  { group: 'Languages', items: ['C++', 'Python', 'Java', 'SQL'] },
   { group: 'ML and statistics', items: ['NumPy', 'Pandas', 'Scikit-learn', 'Regression', 'XGBoost', 'Decision trees', 'A/B testing', 'Hypothesis testing'] },
   { group: 'Deep learning', items: ['PyTorch', 'Transformers', 'LLMs', 'Vision-language models', 'RAG'] },
-  { group: 'Development', items: ['FastAPI', 'REST APIs', 'AWS', 'React.js'] },
+  { group: 'Development', items: ['Spring Boot', 'FastAPI', 'REST APIs', 'AWS', 'React.js'] },
+  { group: 'System Design', items: ['SOLID Principles', 'Design Patterns', 'Microservices Architecture', 'Distributed Systems', 'Caching', 'Kafka', 'Database Design & Indexing', 'Concurrency & Multithreading'] },
   { group: 'Hardware', items: ['Cadence Virtuoso', 'Xilinx Vivado'] },
 ]
