@@ -76,6 +76,5 @@ export const skills: { group: string; items: string[] }[] = [
   { group: 'ML and statistics', items: ['NumPy', 'Pandas', 'Scikit-learn', 'Regression', 'XGBoost', 'Decision trees', 'A/B testing', 'Hypothesis testing'] },
   { group: 'Deep learning', items: ['PyTorch', 'Transformers', 'LLMs', 'Vision-language models', 'RAG'] },
   { group: 'Development', items: ['Spring Boot', 'FastAPI', 'REST APIs', 'AWS', 'React.js'] },
-  { group: 'System Design', items: ['SOLID Principles', 'Design Patterns', 'Microservices Architecture', 'Distributed Systems', 'Caching', 'Kafka', 'Database Design & Indexing', 'Concurrency & Multithreading'] },
   { group: 'Hardware', items: ['Cadence Virtuoso', 'Xilinx Vivado'] },
 ]
