@@ -121,14 +121,14 @@ export function BadgeGem({ b, size = 56 }: { b: BadgeSpec; size?: number }) {
   )
 }
 
-/* ---------- company / school logo slot: drop public/logos/<key>.svg, else a pixel tile with initials ---------- */
+/* ---------- company / school logo slot: drop public/logos/<key>.png, else a pixel tile with initials ---------- */
 export function Logo({ k, name, size = 48 }: { k?: string; name: string; size?: number }) {
   const [ok, setOk] = useState(!!k)
   const initials = name.split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join('')
   return (
     <span className="logo" style={{ width: size, height: size }}>
       {ok && k
-        ? <img src={`${import.meta.env.BASE_URL}logos/${k}.svg`} alt={`${name} logo`} width={size} height={size} onError={() => setOk(false)} />
+        ? <img src={`${import.meta.env.BASE_URL}logos/${k}.png`} alt={`${name} logo`} width={size} height={size} onError={() => setOk(false)} />
         : <b aria-hidden="true" style={{ fontSize: size * 0.34 }}>{initials}</b>}
     </span>
   )

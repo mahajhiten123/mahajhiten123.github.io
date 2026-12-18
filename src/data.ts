@@ -91,6 +91,10 @@ export const projects: Project[] = [
     tags: ['Go', 'REST', 'Redis', 'Goroutines'], highlights: ['Redis cache', 'Goroutines + channels', 'Auth'],
     deepDive: '/backend',
     url: 'https://github.com/hiten016' /* TODO: exact repo URL */ },
+  { title: 'Concurrent File Downloader', period: 'July 2026', kind: ['backend'],
+    desc: 'A command-line file downloader in Go that speeds up downloads by splitting a file into 4 MB chunks and fetching them concurrently with HTTP Range requests. A dynamic pool of worker goroutines downloads the chunks, a mutex keeps file writes thread-safe, failed chunks are retried, and a live progress bar reports the download with total time at the end.',
+    tags: ['Go', 'Goroutines', 'HTTP Range', 'Mutex', 'CLI'], highlights: ['4 MB chunks', 'Worker pool', 'Retries + progress bar'],
+    url: 'https://github.com/hiten016/Concurrent-file-downloader-in-Go' },
   { title: 'PaliGemma from scratch', period: 'Aug to Sept 2026', kind: ['ml'],
     desc: 'Google’s PaliGemma vision-language model implemented in PyTorch: a SigLIP vision encoder and Gemma decoder with RoPE, grouped-query attention, RMSNorm, KV-cache, causal self-attention and autoregressive decoding. Supports image captioning and visual question answering.',
     tags: ['PyTorch', 'SigLIP', 'Gemma', 'VLM'], highlights: ['RoPE', 'GQA', 'KV-cache'],
@@ -102,7 +106,7 @@ export const projects: Project[] = [
     url: 'https://github.com/hiten016/Emotion-based-RAG' },
   { title: 'Smart product pricing, Amazon ML Challenge', period: 'Oct 2025', kind: ['ml'],
     desc: 'A RoBERTa-Large regressor benchmarked against a multimodal fusion model with SigLIP image embeddings. A 1024-128-1 regression head on log1p prices reached 42.5% SMAPE and AIR 91 among 70K participants.',
-    tags: ['RoBERTa', 'SigLIP', 'Regression'], highlights: ['AIR 91 of 70K', '42.5% SMAPE'],
+    tags: ['RoBERTa', 'SigLIP', 'Regression'], highlights: ['AIR 91 of 70K', '42.5% SMAPE'], blog: 'smart-product-pricing',
     url: 'https://github.com/hiten016/MLChallenge2025' },
   { title: 'Semantic webcrawler', period: 'June to July 2025', kind: ['nlp'],
     desc: 'Reddit discussion analysis pipeline: PRAW crawling, Sentence-BERT embeddings and a FAISS index for similarity search, surfacing related discussions and recurring themes.',
@@ -116,14 +120,12 @@ export const work: Job[] = [
   { when: 'May to July 2025', place: 'New Delhi', title: 'Summer Research Intern', org: 'Indian Institute of Technology Delhi', logo: 'iitd',
     points: ['Built Python pipelines for large-scale Reddit data collection and preprocessing for low-resource NLP research.',
       'Curated benchmark datasets for emotion classification, toxicity detection and hate-speech detection across low-resource languages.'] },
-  { when: 'Summer 2026', place: 'Gurugram, Haryana', title: 'Summer Intern', org: 'Oorja On Move Infra Pvt. Ltd.', logo: 'oorja',
-    points: ['Built a PV System Tracking platform giving solar operators real-time monitoring, reports, weather-based forecasting and automated anomaly alerts, and integrated an AI assistant for faster access to operational insights.'] },
   { when: 'Aug to Sept 2025', place: 'Amazon', title: 'Amazon ML Summer School', org: 'Selected among the top 3,000 participants nationwide', logo: 'amazon',
     points: ['Advanced coursework in machine learning, deep learning, generative AI and recommendation systems.'] },
 ]
 export const roles: Job[] = [
   { when: 'LNMIIT', place: 'Jaipur', title: 'Undergraduate Teaching Assistant', org: 'Introduction to AI/ML (CC223)', logo: 'lnmiit', points: ['Conducted programming labs under Prof. Nishant Gupta.'] },
-  { when: 'NSS LNMIIT', place: 'Jaipur', title: 'Teaching Volunteer', org: 'National Service Scheme', logo: 'lnmiit', points: ['Taught basic mathematics to secondary school students in a nearby community.'] },
+  { when: 'NSS LNMIIT', place: 'Jaipur', title: 'Teaching Volunteer', org: 'National Service Scheme', logo: 'nss', points: ['Taught basic mathematics to secondary school students in a nearby community.'] },
 ]
 
 export const achievements: { when: string; title: string; text: string; sprite: 'trophy' | 'diamond' | 'emerald' | 'xp' | 'book'; logo?: string }[] = [
@@ -153,10 +155,12 @@ export const backendDecisions = [
   { icon: 'torch', title: 'Concurrent orders', body: 'Each incoming order is handed to goroutines over channels, so many users can place orders at the same time without blocking each other.' },
   { icon: 'diamond', title: 'Redis in front of the database', body: 'Frequently read data, such as the menu and user records, is served from Redis. Responses get faster and the database sees fewer reads.' },
   { icon: 'book', title: 'REST and authentication', body: 'Order processing and user authentication are exposed through REST APIs, so any client can sign in and place orders the same way.' },
+  { icon: 'emerald', title: 'Chunked parallel downloads', body: 'The file is cut into 4 MB chunks fetched with HTTP Range requests by a pool of worker goroutines, so large downloads use the available bandwidth instead of a single stream.' },
+  { icon: 'book', title: 'Safe writes and retries', body: 'A mutex keeps writes to the output file thread-safe, failed chunks are retried, and a live progress bar with total time shows how the download is going.' },
 ] as const
 
 export const backendToolbox: { group: string; items: string[] }[] = [
-  { group: 'Services', items: ['Go', 'FastAPI', 'REST APIs'] },
+  { group: 'Services', items: ['Go', 'FastAPI', 'REST APIs', 'Goroutines', 'HTTP Range requests'] },
   { group: 'Data', items: ['Redis', 'MongoDB', 'SQL'] },
   { group: 'Cloud and client', items: ['AWS', 'React.js'] },
 ]
@@ -173,6 +177,8 @@ export const posts: Post[] = [
   { slug: 'rotary-position-embeddings', kind: 'blog', title: 'Rotary Position Embeddings (RoPE), explained by implementing them', date: 'Sept 10, 2026', readTime: 6,
     excerpt: 'Why RoPE replaced learned and sinusoidal position embeddings in modern LLMs like Gemma and Llama, and how to implement it in a dozen lines of PyTorch.',
     tags: ['transformers', 'rope', 'pytorch'], medium: 'https://medium.com/@hiten016' },
+  { slug: 'smart-product-pricing', kind: 'blog', title: 'Smart Product Pricing: predicting prices from text and images', date: 'Dec 18, 2026', readTime: 4,
+    excerpt: 'How I approached the Amazon ML Challenge 2025 pricing problem: a RoBERTa-Large text regressor, a SigLIP image fusion variant, log1p targets and SMAPE.', tags: ['regression', 'roberta', 'siglip', 'amazon ml challenge'] },
   { slug: 'ibm-research', kind: 'interview', title: 'IBM Research interview experience', company: 'IBM Research', logo: 'ibm', type: 'Interview',
     excerpt: 'How the process went, what I was asked and how I prepared.', tags: ['research', 'interview'], draft: true, outline },
   { slug: 'amazon-applied-science', kind: 'interview', title: 'Amazon Applied Science Intern interview experience', company: 'Amazon', logo: 'amazon', type: 'Interview', role: 'Applied Science Intern',
@@ -230,7 +236,7 @@ export const courseShelf: Res[] = [
   { label: 'Stanford CS229: machine learning', url: 'https://cs229.stanford.edu/' },
   { label: 'Andrew Ng: Machine Learning Specialization', url: 'https://www.coursera.org/specializations/machine-learning-introduction' },
   { label: 'Mathematics for Machine Learning (free book)', url: 'https://mml-book.github.io/' },
-  { label: 'Dive into Deep Learning (free book)', url: 'https://d2l.ai/' },
+  { label: 'Deep Learning by Goodfellow, Bengio and Courville (free book)', url: 'https://www.deeplearningbook.org/' },
   { label: 'StatQuest (YouTube)', url: 'https://www.youtube.com/@statquest' },
   { label: 'scikit-learn user guide', url: 'https://scikit-learn.org/stable/user_guide.html' },
 ]

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { badges, cfHandle, cfLadder, leetcode as lc, profiles } from './data'
+import { badges, cfFallback, cfHandle, cfLadder, leetcode as lc, profiles } from './data'
 import { Block, Ext, Title } from './pages'
 import { BadgeGem, Sprite, SpriteName } from './sprites'
 
@@ -67,12 +67,12 @@ const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padSt
 const level = (n: number) => (n === 0 ? 0 : n < 2 ? 1 : n < 4 ? 2 : n < 7 ? 3 : 4)
 const cap = (s?: string) => (s ? s[0].toUpperCase() + s.slice(1) : '-')
 
-function useCodeforces() {
-  const [data, setData] = useState<CfData | null>(null)
-  const [failed, setFailed] = useState(false)
-  useEffect(() => {
+let cfPromise: Promise<CfData> | null = null
+function loadCodeforces(): Promise<CfData> {
+  if (cfPromise) return cfPromise
+  cfPromise = (() => {
     const api = (m: string) => fetch(`https://codeforces.com/api/${m}`).then(r => r.json())
-    Promise.all([api(`user.info?handles=${cfHandle}`), api(`user.status?handle=${cfHandle}`), api(`user.rating?handle=${cfHandle}`)]).then(([u, s, r]) => {
+    return Promise.all([api(`user.info?handles=${cfHandle}`), api(`user.status?handle=${cfHandle}`), api(`user.rating?handle=${cfHandle}`)]).then(([u, s, r]) => {
       if (u.status !== 'OK' || s.status !== 'OK') throw new Error('api')
       const subs: Sub[] = s.result
       const solved = new Set<string>(), days = new Map<string, number>(), byRating = new Map<number, number>()
@@ -82,10 +82,34 @@ function useCodeforces() {
         const k = dayKey(new Date(x.creationTimeSeconds * 1000))
         days.set(k, (days.get(k) ?? 0) + 1)
       }
-      setData({ user: u.result[0], solved: solved.size, total: subs.length, days, byRating, hist: r.status === 'OK' ? r.result : [] })
-    }).catch(() => setFailed(true))
-  }, [])
+      return { user: u.result[0], solved: solved.size, total: subs.length, days, byRating, hist: r.status === 'OK' ? r.result : [] } as CfData
+    })
+  })()
+  cfPromise.catch(() => { cfPromise = null })
+  return cfPromise
+}
+function useCodeforces() {
+  const [data, setData] = useState<CfData | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => { loadCodeforces().then(setData).catch(() => setFailed(true)) }, [])
   return { data, failed }
+}
+
+function RatingChart({ hist }: { hist: Change[] }) {
+  if (hist.length < 2) return <p className="meta">Rating chart appears after two rated contests.</p>
+  const w = 640, h = 170, pad = 28
+  const lo = Math.min(...hist.map(c => c.newRating)) - 50, hi = Math.max(...hist.map(c => c.newRating)) + 50
+  const x = (i: number) => pad + (i / (hist.length - 1)) * (w - pad * 2)
+  const y = (v: number) => h - 22 - ((v - lo) / (hi - lo)) * (h - 40)
+  const d = hist.map((c, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(c.newRating).toFixed(1)}`).join(' ')
+  const bands = cfLadder.filter(l => l.from > lo && l.from < hi)
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="chart" role="img" aria-label={`Rating over ${hist.length} contests, from ${hist[0].newRating} to ${hist[hist.length - 1].newRating}`}>
+      {bands.map(b => <g key={b.from}><line x1={pad} x2={w - pad} y1={y(b.from)} y2={y(b.from)} stroke="var(--line)" strokeDasharray="3 4" /><text x={w - pad} y={y(b.from) - 4} textAnchor="end" className="axis">{b.shinobi} {b.from}</text></g>)}
+      <path d={d} fill="none" stroke="var(--orange)" strokeWidth="2" />
+      {hist.map((c, i) => <rect key={i} x={x(i) - 2.5} y={y(c.newRating) - 2.5} width="5" height="5" fill="var(--gold)"><title>{`Contest ${i + 1}: ${c.newRating}`}</title></rect>)}
+    </svg>
+  )
 }
 
 function SolvedByRating({ by }: { by: Map<number, number> }) {
@@ -101,8 +125,7 @@ function SolvedByRating({ by }: { by: Map<number, number> }) {
   )
 }
 
-function CodeforcesGrind() {
-  const { data, failed } = useCodeforces()
+function useHeat(data: CfData | null) {
   const today = useMemo(() => { const t = new Date(); t.setHours(0, 0, 0, 0); return t }, [])
   const cells = useMemo(() => { const s = new Date(today); s.setDate(today.getDate() - today.getDay() - 52 * 7); return Array.from({ length: 53 * 7 }, (_, i) => { const d = new Date(s); d.setDate(s.getDate() + i); return d }) }, [today])
   const counts = cells.map(d => (d > today ? -1 : data?.days.get(dayKey(d)) ?? 0))
@@ -112,6 +135,40 @@ function CodeforcesGrind() {
   for (const n of counts) { if (n > 0) { run++; best = Math.max(best, run) } else if (n === 0) run = 0 }
   let cur = 0
   for (let i = counts.length - 1; i >= 0; i--) { if (counts[i] < 0) continue; if (counts[i] > 0) cur++; else if (i === counts.length - 1 || counts[i + 1] < 0) continue; else break }
+  return { cells, counts, yearTotal, active, best, cur }
+}
+
+function Heatmap({ data }: { data: CfData | null }) {
+  const { cells, counts, yearTotal, active, best, cur } = useHeat(data)
+  return (
+    <>
+      <p className="meta">{data ? `${yearTotal} submissions on ${active} days · longest streak ${best} days · current streak ${cur} days` : 'Codeforces submissions, last 12 months'}</p>
+      <div className="heat-scroll">
+        <div className="heat" role="img" aria-label={`Submission heatmap: ${yearTotal} submissions in the last year`}>
+          {cells.map((d, i) => <i key={i} className={counts[i] < 0 ? 'x' : `l${level(counts[i])}`} title={counts[i] < 0 ? '' : `${counts[i]} submission${counts[i] === 1 ? '' : 's'} on ${d.toDateString()}`} />)}
+        </div>
+      </div>
+      <div className="legend meta">Stone <i className="l0" /><i className="l1" /><i className="l2" /><i className="l3" /><i className="l4" /> Diamond</div>
+    </>
+  )
+}
+
+export function CfHeatmapCard() {
+  const { data, failed } = useCodeforces()
+  const u = data?.user
+  return (
+    <section className="panel cf">
+      <div className="card-head"><h2>Codeforces</h2><Ext href={`https://codeforces.com/profile/${cfHandle}`}>{cfHandle}</Ext></div>
+      <p><b>{u?.rating ?? cfFallback.rating}</b> rated · <b>{cap(u?.rank ?? cfFallback.rank)}</b></p>
+      {failed && <p className="meta">Could not load live submissions. Open the profile to see them.</p>}
+      {!data && !failed && <p className="meta">Loading from Codeforces…</p>}
+      <Heatmap data={data} />
+    </section>
+  )
+}
+
+function CodeforcesGrind() {
+  const { data, failed } = useCodeforces()
   const u = data?.user
   const ladderIdx = Math.max(0, cfLadder.map(l => l.rank).indexOf(u?.rank ?? 'pupil'))
   const here = cfLadder[ladderIdx], next = cfLadder[ladderIdx + 1]
@@ -133,16 +190,12 @@ function CodeforcesGrind() {
             <p><b>{cap(u?.rank)}</b> on Codeforces, <b>{here.shinobi}</b> on the shinobi ladder{next && <> · next: {cap(next.rank)} ({next.shinobi}) at {next.from}</>}</p>
             {next && <div className="xpbar hard-free" role="progressbar" aria-valuenow={Math.round(prog)} aria-valuemin={0} aria-valuemax={100} aria-label={`Progress to ${next.rank}`}>{Array.from({ length: SEGS }, (_, i) => <i key={i} className={i < Math.round((prog / 100) * SEGS) ? 'on' : ''} />)}</div>}
           </div>
+          <h3>Rating history</h3>
+          <RatingChart hist={data.hist} />
           <h3>Solved by problem rating</h3>
           <SolvedByRating by={data.byRating} />
           <h3>Last 12 months</h3>
-          <p className="meta">{yearTotal} submissions on {active} days · longest streak {best} days · current streak {cur} days</p>
-          <div className="heat-scroll">
-            <div className="heat" role="img" aria-label={`Submission heatmap: ${yearTotal} submissions in the last year`}>
-              {cells.map((d, i) => <i key={i} className={counts[i] < 0 ? 'x' : `l${level(counts[i])}`} title={counts[i] < 0 ? '' : `${counts[i]} submission${counts[i] === 1 ? '' : 's'} on ${d.toDateString()}`} />)}
-            </div>
-          </div>
-          <div className="legend meta">Stone <i className="l0" /><i className="l1" /><i className="l2" /><i className="l3" /><i className="l4" /> Diamond</div>
+          <Heatmap data={data} />
         </>
       )}
     </section>

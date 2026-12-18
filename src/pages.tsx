@@ -6,6 +6,7 @@ import {
   skills, splashes, work, leetcode, Job, Kind, Post as PostT, Project,
 } from './data'
 import { Icon } from './icons'
+import { CfHeatmapCard } from './coding'
 import { Logo, Scene, Sprite, SpriteName } from './sprites'
 
 const md = import.meta.glob('./posts/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
@@ -28,11 +29,14 @@ const Stat = ({ sprite, value, label }: { sprite: SpriteName; value: string; lab
 
 /* ------------------------------------------------ Home ------------------------------------------------ */
 function Wanted() {
+  const [photo, setPhoto] = useState(true)
   return (
     <aside className="wanted" aria-label="Hiring poster">
       <div className="w-head">WANTED</div>
       <div className="w-pic">
-        <Sprite name="avatar" size={132} title={`Pixel portrait of ${me.name}`} />
+        {photo
+          ? <img src={`${import.meta.env.BASE_URL}photo.jpg`} alt={me.name} onError={() => setPhoto(false)} />
+          : <Sprite name="avatar" size={132} title={`Pixel portrait of ${me.name}`} />}
       </div>
       <div className="w-name">{me.name}</div>
       <div className="w-for">for SDE, Data Science and ML Engineer roles</div>
@@ -73,7 +77,7 @@ export function Home() {
           <h1 className="title">HITEN<br />MAHAJAN</h1>
           <p className="splash" key={i} aria-hidden="true">{splashes[i]}</p>
           <p className="roles">{roleLine}</p>
-          <p className="hero-sub">Final-year ECE at LNMIIT. Competitive programmer, Go backends, applied ML.</p>
+          <p className="hero-sub">Competitive Programmer and Applied ML.</p>
           <div className="menu-btns">
             <Link className="btn wide primary" to="/projects">View projects</Link>
             <Link className="btn wide" to="/coding">LeetCode and Codeforces</Link>
@@ -87,9 +91,11 @@ export function Home() {
       <section className="stats-row" aria-label="Player stats">
         <Stat sprite="diamond" value={leetcode.accepted.toLocaleString()} label="LeetCode problems solved" />
         <Stat sprite="flame" value={String(leetcode.streak)} label="day LeetCode streak" />
-        <Stat sprite="xp" value="Pupil" label="Codeforces rank" />
+        <Stat sprite="xp" value="1332 · Pupil" label="Codeforces rating" />
         <Stat sprite="trophy" value="AIR 91" label="Amazon ML Challenge, 70K" />
       </section>
+
+      <CfHeatmapCard />
 
       <section className="panel about">
         <div>
