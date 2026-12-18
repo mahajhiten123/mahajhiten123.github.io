@@ -1,161 +1,342 @@
 import { FormEvent, ReactNode, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { about, achievements, handles, me, profiles, projects, roles, skills, work, Job, Project } from './data'
+import { Link, useParams } from 'react-router-dom'
+import ReactMarkdown from 'react-markdown'
+import {
+  about, achievements, concepts, courseShelf, handles, learning, me, posts, projects, roleLine, roles,
+  skills, splashes, work, leetcode, Job, Kind, Post as PostT, Project,
+} from './data'
 import { Icon } from './icons'
+import { CfHeatmapCard } from './coding'
+import { Logo, Scene, Sprite, SpriteName } from './sprites'
 
-const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section><h2>{title}</h2>{children}</section>
-)
-const Row = ({ when, sub, children }: { when: string; sub?: string; children: ReactNode }) => (
-  <div className="row"><div className="when">{when}{sub && <><br />{sub}</>}</div><div>{children}</div></div>
-)
-const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
+const md = import.meta.glob('./posts/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+
+export const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 )
+export const Title = ({ sprite, children, lead }: { sprite: SpriteName; children: ReactNode; lead?: ReactNode }) => (
+  <header className="page-title">
+    <Sprite name={sprite} size={40} />
+    <div><h1>{children}</h1>{lead && <p className="lead">{lead}</p>}</div>
+  </header>
+)
+export const Block = ({ title, children, id }: { title: string; children: ReactNode; id?: string }) => (
+  <section className="block" id={id}><h2>{title}</h2>{children}</section>
+)
+const Stat = ({ sprite, value, label }: { sprite: SpriteName; value: string; label: string }) => (
+  <div className="stat"><Sprite name={sprite} size={26} /><b>{value}</b><span>{label}</span></div>
+)
 
-function ProjectEntry({ p }: { p: Project }) {
+/* ------------------------------------------------ Home ------------------------------------------------ */
+function Wanted() {
+  const [photo, setPhoto] = useState(true)
   return (
-    <Row when={p.period}>
-      <h3>{p.title}</h3><p>{p.desc}</p>
-      <p className="meta">Tech: {p.tags.join(', ')} · <Ext href={p.url}>GitHub</Ext></p>
-    </Row>
+    <aside className="wanted" aria-label="Hiring poster">
+      <div className="w-head">WANTED</div>
+      <div className="w-pic">
+        {photo
+          ? <img src={`${import.meta.env.BASE_URL}photo.jpg`} alt={me.name} onError={() => setPhoto(false)} />
+          : <Sprite name="avatar" size={132} title={`Pixel portrait of ${me.name}`} />}
+      </div>
+      <div className="w-name">{me.name}</div>
+      <div className="w-for">for SDE, Data Science and ML Engineer roles</div>
+      <div className="w-bounty"><Sprite name="emerald" size={22} /><b>{leetcode.accepted.toLocaleString()}</b> LeetCode solves</div>
+    </aside>
   )
 }
-function JobEntry({ j }: { j: Job }) {
+
+function ProjectCard({ p }: { p: Project }) {
+  const icon: SpriteName = p.kind.includes('backend') ? 'torch' : p.kind.includes('nlp') ? 'book' : 'diamond'
+  const post = posts.find(x => x.slug === p.blog)
   return (
-    <Row when={j.when} sub={j.place}>
-      <h3>{j.title}</h3><p className="meta">{j.org}</p>
-      <ul>{j.points.map(t => <li key={t}>{t}</li>)}</ul>
-    </Row>
+    <article className="panel project">
+      <div className="project-top"><Sprite name={icon} size={30} /><span className="meta">{p.period}</span></div>
+      <h3>{p.title}</h3>
+      <ul className="chips gold" aria-label="Highlights">{p.highlights.map(h => <li key={h}>{h}</li>)}</ul>
+      <p>{p.desc}</p>
+      <ul className="chips" aria-label="Tech">{p.tags.map(t => <li key={t}>{t}</li>)}</ul>
+      <p className="links">
+        <Ext href={p.url}>GitHub</Ext>
+        {post && <Link to={`/blog/${post.slug}`}>Read the write-up</Link>}
+        {p.deepDive && <Link to={p.deepDive}>See the architecture</Link>}
+      </p>
+    </article>
   )
 }
 
 export function Home() {
-  const [photo, setPhoto] = useState(true)
+  const [i, setI] = useState(0)
+  useEffect(() => { const t = setInterval(() => setI(n => (n + 1) % splashes.length), 3600); return () => clearInterval(t) }, [])
   return (
     <>
-      <div className="intro">
+      <section className="hero">
+        <div className="sun" aria-hidden="true" />
+        <Sprite name="shuriken" size={40} className="spin s1" />
+        <Sprite name="shuriken" size={24} className="spin s2" />
+        <div className="hero-copy">
+          <h1 className="title">HITEN<br />MAHAJAN</h1>
+          <p className="splash" key={i} aria-hidden="true">{splashes[i]}</p>
+          <p className="roles">{roleLine}</p>
+          <p className="hero-sub">Competitive Programmer and Applied ML.</p>
+          <div className="menu-btns">
+            <Link className="btn wide primary" to="/projects">View projects</Link>
+            <Link className="btn wide" to="/coding">LeetCode and Codeforces</Link>
+            <Link className="btn wide" to="/interviews">Interview experiences</Link>
+            <a className="btn wide" href={`${import.meta.env.BASE_URL}cv.pdf`} target="_blank" rel="noopener noreferrer">Open resume</a>
+          </div>
+        </div>
+        <Scene />
+      </section>
+
+      <section className="stats-row" aria-label="Player stats">
+        <Stat sprite="diamond" value={leetcode.accepted.toLocaleString()} label="LeetCode problems solved" />
+        <Stat sprite="flame" value={String(leetcode.streak)} label="day LeetCode streak" />
+        <Stat sprite="xp" value="1332 · Pupil" label="Codeforces rating" />
+        <Stat sprite="trophy" value="AIR 91" label="Amazon ML Challenge, 70K" />
+      </section>
+
+      <CfHeatmapCard />
+
+      <section className="panel about">
         <div>
-          <h1>{me.name}</h1>
-          <p className="tag">Open to SDE/MLE/Data Science roles</p>
+          <h2>About</h2>
           {about.map(t => <p key={t}>{t}</p>)}
           <p className="links">
-            <Link to="/contact">Contact me</Link> · <a href={`${import.meta.env.BASE_URL}cv.pdf`} target="_blank" rel="noopener noreferrer">CV</a> ·{' '}
-            <Ext href="https://github.com/hiten016">GitHub</Ext> · <Ext href="https://linkedin.com/in/hitenm16">LinkedIn</Ext>
+            <Link to="/contact">Contact me</Link><Ext href="https://github.com/hiten016">GitHub</Ext>
+            <Ext href="https://linkedin.com/in/hitenm16">LinkedIn</Ext><Ext href="https://medium.com/@hiten016">Medium</Ext>
           </p>
         </div>
-        {photo && <img className="photo" src={`${import.meta.env.BASE_URL}photo.jpg`} alt={me.name} onError={() => setPhoto(false)} />}
-      </div>
-      <Section title="News">
-        {achievements.slice(0, 4).map(a => <Row key={a.text} when={a.when}>{a.text}</Row>)}
-        <p><Link to="/achievements">All achievements</Link></p>
-      </Section>
-      <Section title="Selected projects">
-        {projects.slice(0, 3).map(p => <ProjectEntry key={p.title} p={p} />)}
-        <p><Link to="/projects">All projects</Link></p>
-      </Section>
-      <Section title="Skills">
-        {skills.map(s => <Row key={s.group} when={s.group}>{s.items.join(', ')}</Row>)}
-      </Section>
+        <Wanted />
+      </section>
+
+      <Block title="Selected projects">
+        <div className="grid">{projects.slice(0, 3).map(p => <ProjectCard key={p.title} p={p} />)}</div>
+        <p className="more"><Link to="/projects">All projects</Link></p>
+      </Block>
+
+      <Block title="Explore">
+        <div className="grid three">
+          <Link className="panel tile" to="/coding"><Sprite name="pickaxe" size={34} /><h3>Coding</h3><p>LeetCode badges, a live Codeforces grind and rank ladder.</p></Link>
+          <Link className="panel tile" to="/interviews"><Sprite name="scroll" size={34} /><h3>Interviews</h3><p>IBM Research, Amazon Applied Science, Adobe and Flipkart Grid.</p></Link>
+          <Link className="panel tile" to="/concepts"><Sprite name="books" size={34} /><h3>Concepts</h3><p>A study guide for CC223, Introduction to AI/ML.</p></Link>
+        </div>
+      </Block>
+
+      <Block title="Skills"><SkillTips /></Block>
     </>
   )
 }
 
-export const Projects = () => <><h1>Projects</h1>{projects.map(p => <ProjectEntry key={p.title} p={p} />)}</>
-
-export const Experience = () => (
-  <>
-    <h1>Experience</h1>
-    {work.map(j => <JobEntry key={j.title} j={j} />)}
-    <Section title="Teaching and responsibility">{roles.map(j => <JobEntry key={j.title} j={j} />)}</Section>
-  </>
-)
-
-export const Achievements = () => (
-  <><h1>Achievements</h1>{achievements.map(a => <Row key={a.text} when={a.when}>{a.text}</Row>)}</>
-)
-
-type Sub = { creationTimeSeconds: number; verdict?: string; problem: { contestId?: number; index: string } }
-type CfUser = { rating?: number; maxRating?: number; rank?: string }
-type CfData = { user: CfUser; solved: number; total: number; days: Map<string, number> }
-const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-const level = (n: number) => (n === 0 ? 0 : n < 2 ? 1 : n < 4 ? 2 : n < 7 ? 3 : 4)
-const cap = (s?: string) => (s ? s[0].toUpperCase() + s.slice(1) : '-')
-
-function CodeforcesCard() {
-  const [data, setData] = useState<CfData | null>(null)
-  const [failed, setFailed] = useState(false)
-  useEffect(() => {
-    const h = 'naruto77'
-    Promise.all([
-      fetch(`https://codeforces.com/api/user.info?handles=${h}`).then(r => r.json()),
-      fetch(`https://codeforces.com/api/user.status?handle=${h}`).then(r => r.json()),
-    ]).then(([u, s]) => {
-      if (u.status !== 'OK' || s.status !== 'OK') throw new Error('api')
-      const subs: Sub[] = s.result
-      const solved = new Set<string>()
-      const days = new Map<string, number>()
-      for (const x of subs) {
-        if (x.verdict === 'OK') solved.add(`${x.problem.contestId}-${x.problem.index}`)
-        const k = dayKey(new Date(x.creationTimeSeconds * 1000))
-        days.set(k, (days.get(k) ?? 0) + 1)
-      }
-      setData({ user: u.result[0], solved: solved.size, total: subs.length, days })
-    }).catch(() => setFailed(true))
-  }, [])
-
-  const today = new Date(); today.setHours(0, 0, 0, 0)
-  const start = new Date(today); start.setDate(today.getDate() - today.getDay() - 52 * 7)
-  const cells = Array.from({ length: 53 * 7 }, (_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d })
-  const counts = cells.map(d => (d > today ? -1 : data?.days.get(dayKey(d)) ?? 0))
-  const yearTotal = counts.reduce((a, n) => a + Math.max(n, 0), 0)
-  const active = counts.filter(n => n > 0).length
-  const u = data?.user
+export function SkillTips({ list = skills }: { list?: { group: string; items: string[] }[] }) {
   return (
-    <div className="card">
-      <div className="card-head"><h3>Codeforces</h3><Ext href="https://codeforces.com/profile/naruto77">naruto77</Ext></div>
-      {failed && <p className="meta">Could not load live Codeforces data right now. Open the profile to see it.</p>}
-      {!data && !failed && <p className="meta">Loading from Codeforces...</p>}
-      {data && (
-        <>
-          <div className="stats">
-            <div><b>{data.solved}</b><span>problems solved</span></div>
-            <div><b>{data.total}</b><span>submissions</span></div>
-            <div><b>{u?.rating ?? '-'}</b><span>rating</span></div>
-            <div><b>{u?.maxRating ?? '-'}</b><span>max rating</span></div>
-            <div><b>{cap(u?.rank)}</b><span>rank</span></div>
-          </div>
-          <p className="meta">{yearTotal} submissions on {active} days in the last year</p>
-          <div className="heat-scroll">
-            <div className="heat" role="img" aria-label={`Submission heatmap: ${yearTotal} submissions in the last year`}>
-              {cells.map((d, i) => (
-                <i key={i} className={counts[i] < 0 ? 'x' : `l${level(counts[i])}`}
-                  title={counts[i] < 0 ? '' : `${counts[i]} submission${counts[i] === 1 ? '' : 's'} on ${d.toDateString()}`} />
-              ))}
-            </div>
-          </div>
-          <div className="legend meta">Less <i className="l0" /><i className="l1" /><i className="l2" /><i className="l3" /><i className="l4" /> More</div>
-        </>
-      )}
+    <div className="grid three">
+      {list.map(s => (
+        <div className="tooltip" key={s.group}>
+          <h3>{s.group}</h3>
+          <ul>{s.items.map(x => <li key={x}>{x}</li>)}</ul>
+        </div>
+      ))}
     </div>
   )
 }
 
-export const Coding = () => (
-  <>
-    <h1>Competitive programming</h1>
-    <p>Problem solving in C++ on Codeforces, LeetCode and CodeChef, plus maths puzzles on Matiks.</p>
-    <CodeforcesCard />
-    <div className="link-cards">
-      {profiles.map(p => (
-        <a key={p.label} className="card link" href={p.href} target="_blank" rel="noopener noreferrer">
-          <span className="meta">{p.label}</span><b>{p.handle}</b>
-        </a>
-      ))}
-    </div>
-  </>
-)
+/* ------------------------------------------------ Projects ------------------------------------------------ */
+const kinds: { id: Kind | 'all'; label: string }[] = [{ id: 'all', label: 'All' }, { id: 'backend', label: 'Backend' }, { id: 'ml', label: 'Machine learning' }, { id: 'nlp', label: 'NLP' }]
+export function Projects() {
+  const [k, setK] = useState<Kind | 'all'>('all')
+  const list = projects.filter(p => k === 'all' || p.kind.includes(k))
+  return (
+    <>
+      <Title sprite="craft" lead="Each project lists what it is built from. Some come with a write-up.">Projects</Title>
+      <div className="filters" role="group" aria-label="Filter projects">
+        {kinds.map(x => <button key={x.id} className={`btn small${k === x.id ? ' on' : ''}`} aria-pressed={k === x.id} onClick={() => setK(x.id)}>{x.label}</button>)}
+      </div>
+      <div className="grid">{list.map(p => <ProjectCard key={p.title} p={p} />)}</div>
+    </>
+  )
+}
 
+/* ------------------------------------------------ Experience ------------------------------------------------ */
+function JobEntry({ j }: { j: Job }) {
+  return (
+    <li className="panel job">
+      <Logo k={j.logo} name={j.org} />
+      <div>
+        <p className="meta">{j.when} · {j.place}</p>
+        <h3>{j.title}</h3>
+        <p className="org">{j.org}</p>
+        <ul>{j.points.map(t => <li key={t}>{t}</li>)}</ul>
+      </div>
+    </li>
+  )
+}
+export function Experience() {
+  return (
+    <>
+      <Title sprite="compass" lead="Internships, research and teaching, with the achievements picked up along the way.">Experience</Title>
+      <Block title="2025 to 2026"><ol className="voyage">{work.map(j => <JobEntry key={j.title + j.when} j={j} />)}</ol></Block>
+      <Block title="Teaching and responsibility">
+        <ol className="voyage">
+          {roles.map(j => <JobEntry key={j.title} j={j} />)}
+        </ol>
+        <p className="more">Taught CC223 labs? The <Link to="/concepts">Concepts page</Link> is the study guide I wish students had.</p>
+      </Block>
+      <Block title="Advancements">
+        <ul className="adv">
+          {achievements.map(a => (
+            <li key={a.title} className="toast">
+              <span className="toast-icon">{a.logo ? <Logo k={a.logo} name={a.title} size={40} /> : <Sprite name={a.sprite} size={32} />}</span>
+              <div><b>{a.title}</b><p>{a.text}</p><span className="meta">{a.when}</span></div>
+            </li>
+          ))}
+        </ul>
+      </Block>
+    </>
+  )
+}
+
+/* ------------------------------------------------ Interviews ------------------------------------------------ */
+export function Interviews() {
+  const list = posts.filter(p => p.kind === 'interview')
+  return (
+    <>
+      <Title sprite="scroll" lead="First-hand notes on the rounds I went through: what was asked, how I prepared and what I would change.">Interview experiences</Title>
+      <div className="grid">
+        {list.map(p => (
+          <Link key={p.slug} to={`/interviews/${p.slug}`} className="panel iv">
+            <Logo k={p.logo} name={p.company ?? p.title} size={56} />
+            <div>
+              <p className="meta">{p.type}{p.role ? ` · ${p.role}` : ''}</p>
+              <h3>{p.title}</h3>
+              <p>{p.excerpt}</p>
+              {p.draft && <span className="chip-status">Write-up in progress</span>}
+            </div>
+          </Link>
+        ))}
+      </div>
+    </>
+  )
+}
+
+/* ------------------------------------------------ Blog + post ------------------------------------------------ */
+export function Blog() {
+  const list = posts.filter(p => p.kind === 'blog')
+  return (
+    <>
+      <Title sprite="quill" lead={<>Notes on ML concepts, learning implementations and paper implementations. More on <Ext href="https://medium.com/@hiten016">Medium</Ext>.</>}>Blog</Title>
+      <Block title="Posts">
+        <div className="grid">
+          {list.map(p => (
+            <Link key={p.slug} className="panel iv" to={`/blog/${p.slug}`}>
+              <Sprite name="quill" size={40} />
+              <div><p className="meta">{p.date} · {p.readTime} min read</p><h3>{p.title}</h3><p>{p.excerpt}</p><ul className="chips">{p.tags.map(t => <li key={t}>{t}</li>)}</ul></div>
+            </Link>
+          ))}
+        </div>
+      </Block>
+      <Block title="Learning and paper implementations">
+        <div className="grid">
+          {learning.map(l => (
+            <div key={l.title} className="panel iv"><Sprite name="book" size={40} /><div><p className="meta">{l.kind}</p><h3><Ext href={l.url}>{l.title}</Ext></h3><p>{l.desc}</p></div></div>
+          ))}
+        </div>
+      </Block>
+    </>
+  )
+}
+
+export function Post() {
+  const { slug } = useParams()
+  const p: PostT | undefined = posts.find(x => x.slug === slug)
+  const back = p?.kind === 'interview' ? { to: '/interviews', label: 'Interviews' } : { to: '/blog', label: 'Blog' }
+  if (!p) return <section className="panel"><h1>Post not found</h1><p><Link to="/blog">Back to the blog</Link></p></section>
+  const body = md[`./posts/${p.slug}.md`]
+  return (
+    <article className="panel post">
+      <p className="meta"><Link to={back.to}>{back.label}</Link>{p.date ? ` · ${p.date}` : ''}{p.readTime ? ` · ${p.readTime} min read` : ''}</p>
+      <h1>{p.title}</h1>
+      {p.draft ? (
+        <div className="chest">
+          <Sprite name="scroll" size={44} />
+          <div>
+            <p><b>This write-up is still being written.</b> It will cover:</p>
+            <ul>{(p.outline ?? []).map(o => <li key={o}>{o}</li>)}</ul>
+            <p>Want to talk about it now? <Link to="/contact">Send me a note</Link>.</p>
+          </div>
+        </div>
+      ) : <ReactMarkdown>{body}</ReactMarkdown>}
+      {p.medium && <p><Ext href={p.medium}>Read on Medium</Ext></p>}
+    </article>
+  )
+}
+
+/* ------------------------------------------------ Concepts ------------------------------------------------ */
+function TrainingDummy() {
+  const [lr, setLr] = useState(0.3)
+  const [path, setPath] = useState<number[]>([4])
+  const x = path[path.length - 1]
+  const step = (n: number) => setPath(p => { const q = [...p]; for (let i = 0; i < n; i++) q.push(q[q.length - 1] * (1 - 2 * lr)); return q })
+  const sx = (v: number) => 160 + Math.max(-5.6, Math.min(5.6, v)) * 27
+  const sy = (v: number) => 166 - Math.min(v * v, 31) * 4.7
+  const curve = Array.from({ length: 57 }, (_, i) => { const v = -5.6 + i * 0.2; return `${i ? 'L' : 'M'}${sx(v).toFixed(1)} ${sy(v).toFixed(1)}` }).join(' ')
+  const diverging = Math.abs(x) > 5.6
+  return (
+    <div className="panel dummy">
+      <div>
+        <h3>Training dummy: gradient descent on f(x) = x²</h3>
+        <p>Start at x = 4 and repeat <code>x ← x − η · 2x</code>. Slide the learning rate η, then take steps.</p>
+        <label className="slider">Learning rate η: <b>{lr.toFixed(2)}</b>
+          <input type="range" min={0.05} max={1.1} step={0.05} value={lr} onChange={e => { setLr(Number(e.target.value)); setPath([4]) }} />
+        </label>
+        <div className="row-btns">
+          <button className="btn small" onClick={() => step(1)}>Step</button>
+          <button className="btn small" onClick={() => step(10)}>Run 10 steps</button>
+          <button className="btn small" onClick={() => setPath([4])}>Reset</button>
+        </div>
+        <p role="status" className="meta">
+          Steps: {path.length - 1} · x = {Math.abs(x) > 1e4 ? '±∞' : x.toFixed(3)} ·{' '}
+          {diverging ? 'It overshoots the valley and blows up. Lower η.' : Math.abs(x) < 0.01 ? 'Reached the bottom.' : lr >= 1 ? 'Bouncing across the valley.' : 'Rolling downhill.'}
+        </p>
+      </div>
+      <svg viewBox="0 0 320 180" role="img" aria-label="Parabola with the gradient descent path">
+        <path d={curve} fill="none" stroke="var(--blue)" strokeWidth="2" />
+        <line x1="10" y1="166" x2="310" y2="166" stroke="var(--line)" />
+        {path.slice(0, 40).map((v, i, a) => i > 0 && (
+          <line key={i} x1={sx(a[i - 1])} y1={sy(a[i - 1])} x2={sx(v)} y2={sy(v)} stroke="var(--orange)" strokeWidth="1.5" />
+        ))}
+        {path.slice(0, 40).map((v, i) => <rect key={i} x={sx(v) - 3} y={sy(v) - 3} width="6" height="6" fill={i === path.length - 1 ? 'var(--emerald)' : 'var(--gold)'} />)}
+      </svg>
+    </div>
+  )
+}
+
+export function Concepts() {
+  return (
+    <>
+      <Title sprite="books" lead={<>Study guide for CC223, Introduction to AI/ML. I ran the programming labs as a teaching assistant, so this is organised the way a student meets the ideas: intuition first, then the equation, then the trap.</>}>Concepts</Title>
+      <TrainingDummy />
+      <Block title="Topics">
+        <div className="grid">
+          {concepts.map(c => (
+            <article className="panel concept" key={c.id} id={c.id}>
+              <h3>{c.title}</h3>
+              <p>{c.intuition}</p>
+              <p className="eq">{c.eq}</p>
+              <p className="watch"><b>Watch out:</b> {c.watch}</p>
+              <ul className="reslist">{c.resources.map(r => <li key={r.url}><Ext href={r.url}>{r.label}</Ext></li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </Block>
+      <Block title="Bookshelf">
+        <ul className="shelf">{courseShelf.map(r => <li key={r.url} className="panel"><Sprite name="book" size={26} /><Ext href={r.url}>{r.label}</Ext></li>)}</ul>
+        <p className="more">More hands-on practice in my <Ext href={learning[0].url}>CS224N notebooks</Ext>.</p>
+      </Block>
+    </>
+  )
+}
+
+/* ------------------------------------------------ Contact ------------------------------------------------ */
 export function Contact() {
   const [msg, setMsg] = useState('')
   const submit = async (e: FormEvent<HTMLFormElement>) => {
@@ -175,23 +356,22 @@ export function Contact() {
   }
   return (
     <>
-      <h1>Contact me</h1>
-      <p>Hiring for SDE, MLE or Data Scientist roles? Send a note and I will reply.</p>
+      <Title sprite="mail" lead="Hiring for SDE, data science, ML engineering or applied science? Send a note and I will reply.">Contact</Title>
       <div className="two">
-        <form onSubmit={submit}>
+        <form className="panel" onSubmit={submit}>
           <label>Name<input name="name" required autoComplete="name" /></label>
           <label>Email<input name="email" type="email" required autoComplete="email" /></label>
           <label>Message<textarea name="message" required rows={6} /></label>
-          <button type="submit">Send message</button>
+          <button className="btn primary" type="submit">Send message</button>
           <p role="status" className="meta">{msg}</p>
         </form>
-        <div>
+        <div className="panel">
           <ul className="contacts">
             {handles.map(h => (
               <li key={h.label}><Icon name={h.icon} /><a href={h.href} target={h.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" aria-label={`${h.label}: ${h.text}`}>{h.text}</a></li>
             ))}
           </ul>
-          <p><a href={`${import.meta.env.BASE_URL}cv.pdf`} target="_blank" rel="noopener noreferrer">Open my CV (PDF)</a></p>
+          <p><a href={`${import.meta.env.BASE_URL}cv.pdf`} target="_blank" rel="noopener noreferrer">Open my resume (PDF)</a></p>
         </div>
       </div>
     </>
