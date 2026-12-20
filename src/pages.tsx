@@ -81,7 +81,7 @@ export function Home() {
             <Link className="btn wide primary" to="/projects">View projects</Link>
             <Link className="btn wide" to="/coding">LeetCode and Codeforces</Link>
             <Link className="btn wide" to="/interviews">Interview experiences</Link>
-            <a className="btn wide" href={`${import.meta.env.BASE_URL}cv.pdf`} target="_blank" rel="noopener noreferrer">Open resume</a>
+            <a className="btn wide" href={`${import.meta.env.BASE_URL}cv.pdf?v=20261220`} target="_blank" rel="noopener noreferrer">Open resume</a>
           </div>
         </div>
         <Scene />
@@ -368,7 +368,7 @@ export function Contact() {
               <li key={h.label}><Icon name={h.icon} /><a href={h.href} target={h.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" aria-label={`${h.label}: ${h.text}`}>{h.text}</a></li>
             ))}
           </ul>
-          <p><a href={`${import.meta.env.BASE_URL}cv.pdf`} target="_blank" rel="noopener noreferrer">Open my resume (PDF)</a></p>
+          <p><a href={`${import.meta.env.BASE_URL}cv.pdf?v=20261220`} target="_blank" rel="noopener noreferrer">Open my resume (PDF)</a></p>
         </div>
       </div>
     </>
