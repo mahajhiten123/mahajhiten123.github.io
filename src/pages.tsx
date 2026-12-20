@@ -6,7 +6,6 @@ import {
   skills, splashes, work, leetcode, Job, Kind, Post as PostT, Project,
 } from './data'
 import { Icon } from './icons'
-import { CfHeatmapCard } from './coding'
 import { Logo, Scene, Sprite, SpriteName } from './sprites'
 
 const md = import.meta.glob('./posts/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
@@ -94,8 +93,6 @@ export function Home() {
         <Stat sprite="xp" value="1332 · Pupil" label="Codeforces rating" />
         <Stat sprite="trophy" value="AIR 91" label="Amazon ML Challenge, 70K" />
       </section>
-
-      <CfHeatmapCard />
 
       <section className="panel about">
         <div>
