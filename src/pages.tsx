@@ -38,7 +38,7 @@ function Wanted() {
           : <Sprite name="avatar" size={132} title={`Pixel portrait of ${me.name}`} />}
       </div>
       <div className="w-name">{me.name}</div>
-      <div className="w-for">for SDE, Data Science and ML Engineer roles</div>
+      <div className="w-for">For SDE, Data Science and ML Engineer roles</div>
       <div className="w-bounty"><Sprite name="emerald" size={22} /><b>{leetcode.accepted.toLocaleString()}</b> LeetCode solves</div>
     </aside>
   )
@@ -95,12 +95,14 @@ export function Home() {
 
       <section className="panel about">
         <div>
-          <h2>About</h2>
+          <h2 className="about-head"><Sprite name="grass" size={30} />About</h2>
           {about.map(t => <p key={t}>{t}</p>)}
-          <p className="links">
-            <Link to="/contact">Contact me</Link><Ext href="https://github.com/hiten016">GitHub</Ext>
-            <Ext href="https://linkedin.com/in/hitenm16">LinkedIn</Ext><Ext href="https://medium.com/@hiten016">Medium</Ext>
-          </p>
+          <div className="about-links">
+            <Link to="/contact"><Icon name="mail" />Contact me</Link>
+            <Ext href="https://github.com/hiten016"><Icon name="github" />GitHub</Ext>
+            <Ext href="https://linkedin.com/in/hitenm16"><Icon name="linkedin" />LinkedIn</Ext>
+            <Ext href="https://medium.com/@hiten016"><Icon name="medium" />Medium</Ext>
+          </div>
         </div>
         <Wanted />
       </section>
