@@ -10,8 +10,8 @@ import { Logo, Scene, Sprite, SpriteName } from './sprites'
 
 const md = import.meta.glob('./posts/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
-export const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+export const Ext = ({ href, children, className }: { href: string; children: ReactNode; className?: string }) => (
+  <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}</a>
 )
 export const Title = ({ sprite, children, lead }: { sprite: SpriteName; children: ReactNode; lead?: ReactNode }) => (
   <header className="page-title">
@@ -54,10 +54,10 @@ function ProjectCard({ p }: { p: Project }) {
       <ul className="chips gold" aria-label="Highlights">{p.highlights.map(h => <li key={h}>{h}</li>)}</ul>
       <p>{p.desc}</p>
       <ul className="chips" aria-label="Tech">{p.tags.map(t => <li key={t}>{t}</li>)}</ul>
-      <p className="links">
-        <Ext href={p.url}>GitHub</Ext>
-        {post && <Link to={`/blog/${post.slug}`}>Read the write-up</Link>}
-      </p>
+      <div className="btn-links">
+        <Ext href={p.url} className="btn-link"><Icon name="github" />GitHub</Ext>
+        {post && <Link to={`/blog/${post.slug}`} className="btn-link">Read the write-up</Link>}
+      </div>
     </article>
   )
 }
@@ -97,11 +97,11 @@ export function Home() {
         <div>
           <h2 className="about-head"><Sprite name="grass" size={30} />About</h2>
           {about.map(t => <p key={t}>{t}</p>)}
-          <div className="about-links">
-            <Link to="/contact"><Icon name="mail" />Contact me</Link>
-            <Ext href="https://github.com/hiten016"><Icon name="github" />GitHub</Ext>
-            <Ext href="https://linkedin.com/in/hitenm16"><Icon name="linkedin" />LinkedIn</Ext>
-            <Ext href="https://medium.com/@hiten016"><Icon name="medium" />Medium</Ext>
+          <div className="btn-links">
+            <Link to="/contact" className="btn-link"><Icon name="mail" />Contact me</Link>
+            <Ext href="https://github.com/hiten016" className="btn-link"><Icon name="github" />GitHub</Ext>
+            <Ext href="https://linkedin.com/in/hitenm16" className="btn-link"><Icon name="linkedin" />LinkedIn</Ext>
+            <Ext href="https://medium.com/@hiten016" className="btn-link"><Icon name="medium" />Medium</Ext>
           </div>
         </div>
         <Wanted />
@@ -109,7 +109,7 @@ export function Home() {
 
       <Block title="Selected projects">
         <div className="grid">{projects.slice(0, 3).map(p => <ProjectCard key={p.title} p={p} />)}</div>
-        <p className="more"><Link to="/projects">All projects</Link></p>
+        <p className="more"><Link to="/projects" className="btn-link">All projects</Link></p>
       </Block>
 
       <Block title="Explore">
@@ -366,10 +366,10 @@ export function Contact() {
         <div className="panel">
           <ul className="contacts">
             {handles.map(h => (
-              <li key={h.label}><Icon name={h.icon} /><a href={h.href} target={h.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" aria-label={`${h.label}: ${h.text}`}>{h.text}</a></li>
+              <li key={h.label}><a className="btn-link" href={h.href} target={h.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" aria-label={`${h.label}: ${h.text}`}><Icon name={h.icon} />{h.text}</a></li>
             ))}
           </ul>
-          <p><a href={`${import.meta.env.BASE_URL}cv.pdf?v=20261220`} target="_blank" rel="noopener noreferrer">Open my resume (PDF)</a></p>
+          <p><a className="btn-link" href={`${import.meta.env.BASE_URL}cv.pdf?v=20261220`} target="_blank" rel="noopener noreferrer">Open my resume (PDF)</a></p>
         </div>
       </div>
     </>

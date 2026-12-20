@@ -22,7 +22,7 @@ function LeetCodeHall() {
     <section className="panel lc">
       <div className="card-head">
         <h2>LeetCode</h2>
-        <Ext href={lc.url}>{lc.display}</Ext>
+        <Ext href={lc.url} className="btn-link">{lc.display}</Ext>
       </div>
       <div className="lc-big">
         <div><b>{lc.accepted.toLocaleString()}</b><span>accepted</span></div>
@@ -118,7 +118,7 @@ function CodeforcesGrind() {
   const prog = u?.rating && next ? Math.min(100, Math.max(0, ((u.rating - here.from) / (next.from - here.from)) * 100)) : 0
   return (
     <section className="panel cf">
-      <div className="card-head"><h2>Codeforces grind</h2><Ext href={`https://codeforces.com/profile/${cfHandle}`}>{cfHandle}</Ext></div>
+      <div className="card-head"><h2>Codeforces grind</h2><Ext href={`https://codeforces.com/profile/${cfHandle}`} className="btn-link">{cfHandle}</Ext></div>
       {failed && <p className="meta">Could not load live Codeforces data. Open the profile to see it.</p>}
       {!data && !failed && <p className="meta">Loading from Codeforces…</p>}
       {data && (
