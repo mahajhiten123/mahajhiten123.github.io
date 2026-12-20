@@ -245,16 +245,6 @@ form .btn{justify-self:start}
 :root[data-theme=day] .l0{background:#cfc4a4}
 .heat i.x{visibility:hidden}
 
-/* ===== backend flow ===== */
-.flow{width:100%;height:auto;margin-top:10px;background:var(--code);box-shadow:0 0 0 3px var(--outline)}
-.flow .n-title{font:600 15px var(--ui);fill:var(--text)}
-.flow .n-sub{font:12px var(--body);fill:var(--muted)}
-.flow .note{font:12px var(--body);fill:#ffb3ad}
-.wire{stroke:var(--redstone);stroke-width:4;stroke-dasharray:10 8;animation:flowdash 1s linear infinite}
-@keyframes flowdash{to{stroke-dashoffset:-18}}
-.decision h3{margin-top:10px}
-.decision p{margin:0;color:var(--muted)}
-
 /* ===== dock: hotbar + xp ===== */
 .dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:min(540px,calc(100vw - 14px));z-index:30;pointer-events:none}
 .dock>*{pointer-events:auto}
@@ -262,7 +252,7 @@ form .btn{justify-self:start}
 .xp{position:relative;height:9px;margin:0 0 8px;background:#0d2210;box-shadow:0 0 0 3px #000}
 .xp span{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(90deg,#7fff3a 0 10px,#59d11f 10px 12px);transition:width .12s steps(4)}
 .xp b{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font:12px var(--px);color:#7fff3a;text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000}
-.hotbar{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;padding:3px;background:#101010e6;box-shadow:0 0 0 3px #000}
+.hotbar{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;padding:3px;background:#101010e6;box-shadow:0 0 0 3px #000}
 .hotbar a{position:relative;display:grid;place-items:center;aspect-ratio:1;background:#3b3f5e;box-shadow:inset 3px 3px 0 #1b1e33,inset -3px -3px 0 #5a608a;transition:none}
 .hotbar a .sprite{width:62%;height:auto}
 .hotbar a i{position:absolute;right:3px;bottom:2px;font:normal 8px/1 var(--px);color:#fff;text-shadow:1px 1px 0 #000;opacity:.8}
@@ -272,6 +262,6 @@ form .btn{justify-self:start}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .splash,.spin,.scene .ship,.scene .stars rect,.wire{animation:none!important}
+  .splash,.spin,.scene .ship,.scene .stars rect{animation:none!important}
   .xp span{transition:none}
 }

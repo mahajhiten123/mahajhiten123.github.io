@@ -57,7 +57,6 @@ function ProjectCard({ p }: { p: Project }) {
       <p className="links">
         <Ext href={p.url}>GitHub</Ext>
         {post && <Link to={`/blog/${post.slug}`}>Read the write-up</Link>}
-        {p.deepDive && <Link to={p.deepDive}>See the architecture</Link>}
       </p>
     </article>
   )

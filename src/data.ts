@@ -83,13 +83,12 @@ export const cfFallback = { rating: 1332, rank: 'pupil' }
 export type Kind = 'backend' | 'ml' | 'nlp'
 export type Project = {
   title: string; period: string; desc: string; tags: string[]; url: string; kind: Kind[]
-  highlights: string[]; blog?: string; deepDive?: string
+  highlights: string[]; blog?: string
 }
 export const projects: Project[] = [
   { title: 'Restaurant Management System', period: 'Apr to May 2026', kind: ['backend'],
     desc: 'A backend in Go supporting order processing and user authentication through REST APIs. Redis caches frequently accessed menu and user data, improving response times and reducing database load. Concurrent order processing with goroutines and channels handles multiple user requests at once.',
     tags: ['Go', 'REST', 'Redis', 'Goroutines'], highlights: ['Redis cache', 'Goroutines + channels', 'Auth'],
-    deepDive: '/backend',
     url: 'https://github.com/hiten016' /* TODO: exact repo URL */ },
   { title: 'Concurrent File Downloader', period: 'July 2026', kind: ['backend'],
     desc: 'A command-line file downloader in Go that speeds up downloads by splitting a file into 4 MB chunks and fetching them concurrently with HTTP Range requests. A dynamic pool of worker goroutines downloads the chunks, a mutex keeps file writes thread-safe, failed chunks are retried, and a live progress bar reports the download with total time at the end.',
@@ -148,21 +147,6 @@ export const skills: { group: string; items: string[] }[] = [
 export const learning = [
   { title: 'CS224N Practice Notebooks', kind: 'Learning implementations', desc: 'Notebooks where I implement and practise ideas from Stanford’s CS224N (NLP with deep learning) as I learn them.', url: 'https://github.com/hiten016/CS224N-Practice-Notebooks' },
   { title: 'LLM Reading List', kind: 'Research paper implementations', desc: 'A reading list of LLM papers, with implementations of the papers I work through.', url: 'https://github.com/hiten016/LLM_Reading_List' },
-]
-
-/* ------------------------------ Backend ------------------------------ */
-export const backendDecisions = [
-  { icon: 'torch', title: 'Concurrent orders', body: 'Each incoming order is handed to goroutines over channels, so many users can place orders at the same time without blocking each other.' },
-  { icon: 'diamond', title: 'Redis in front of the database', body: 'Frequently read data, such as the menu and user records, is served from Redis. Responses get faster and the database sees fewer reads.' },
-  { icon: 'book', title: 'REST and authentication', body: 'Order processing and user authentication are exposed through REST APIs, so any client can sign in and place orders the same way.' },
-  { icon: 'emerald', title: 'Chunked parallel downloads', body: 'The file is cut into 4 MB chunks fetched with HTTP Range requests by a pool of worker goroutines, so large downloads use the available bandwidth instead of a single stream.' },
-  { icon: 'book', title: 'Safe writes and retries', body: 'A mutex keeps writes to the output file thread-safe, failed chunks are retried, and a live progress bar with total time shows how the download is going.' },
-] as const
-
-export const backendToolbox: { group: string; items: string[] }[] = [
-  { group: 'Services', items: ['Go', 'FastAPI', 'REST APIs', 'Goroutines', 'HTTP Range requests'] },
-  { group: 'Data', items: ['Redis', 'MongoDB', 'SQL'] },
-  { group: 'Cloud and client', items: ['AWS', 'React.js'] },
 ]
 
 /* ------------------------------ Writing: blog posts and interview experiences ------------------------------ */

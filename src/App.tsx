@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { HashRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { Backend } from './backend'
 import { Coding } from './coding'
 import { Concepts, Contact, Experience, Home, Interviews, Blog, Post, Projects } from './pages'
 import { me } from './data'
@@ -9,7 +8,6 @@ import { Sprite, SpriteName } from './sprites'
 const nav: { label: string; to: string; icon: SpriteName }[] = [
   { label: 'Home', to: '/', icon: 'grass' },
   { label: 'Projects', to: '/projects', icon: 'craft' },
-  { label: 'Backend', to: '/backend', icon: 'torch' },
   { label: 'Experience', to: '/experience', icon: 'compass' },
   { label: 'Coding', to: '/coding', icon: 'pickaxe' },
   { label: 'Interviews', to: '/interviews', icon: 'scroll' },
@@ -96,7 +94,6 @@ function Shell() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
-          <Route path="/backend" element={<Backend />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/achievements" element={<Navigate to="/experience" replace />} />
           <Route path="/coding" element={<Coding />} />
