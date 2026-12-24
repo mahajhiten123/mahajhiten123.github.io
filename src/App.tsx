@@ -85,7 +85,7 @@ function Shell() {
         <div className="wrap bar">
           <NavLink to="/" className="brand"><Sprite name="avatar" size={28} />{me.name}</NavLink>
           <div className="bar-right">
-            <a className="btn small" href={`${import.meta.env.BASE_URL}cv.pdf?v=20261220`} target="_blank" rel="noopener noreferrer">Resume</a>
+            <a className="btn small" href={`${import.meta.env.BASE_URL}cv.pdf?v=20261224`} target="_blank" rel="noopener noreferrer">Resume</a>
             <button className="btn small" onClick={toggle} aria-label={`Switch to ${theme === 'night' ? 'day' : 'night'} mode`}>{theme === 'night' ? 'Day' : 'Night'}</button>
           </div>
         </div>
